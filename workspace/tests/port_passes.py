@@ -14,6 +14,7 @@ PASSES = {
     "maps": ("maps",),
     "gui": ("gui",),
     "flags": ("flag_conversion",),
+    "succession": ("succession_appointment",),
 }
 
 

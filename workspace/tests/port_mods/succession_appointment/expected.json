@@ -1,0 +1,9 @@
+[
+  {
+    "path": "common/succession_appointment/tiger_appointments.txt",
+    "marker": "limit_to_de_jure = sometimes",
+    "key": "validation",
+    "severity": "error",
+    "contains": "expected yes or no"
+  }
+]

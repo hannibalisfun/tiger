@@ -1,0 +1,11 @@
+﻿tiger_appointment_de_jure = {
+	limit_to_de_jure = yes
+}
+
+tiger_appointment_realm = {
+	limit_to_de_jure = no
+}
+
+tiger_appointment_invalid = {
+	limit_to_de_jure = sometimes
+}
