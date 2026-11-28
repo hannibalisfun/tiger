@@ -11,21 +11,21 @@
     "marker": "buy_cost = { gold = {",
     "key": "validation",
     "severity": "error",
-    "contains": "regiment cost requires a numeric literal or a named script value"
+    "contains": "regiment cost requires a numeric literal or a static named price"
   },
   {
     "path": "common/men_at_arms_types/tiger_regiment_costs.txt",
     "marker": "low_maintenance_cost = { gold = {",
     "key": "validation",
     "severity": "error",
-    "contains": "regiment cost requires a numeric literal or a named script value"
+    "contains": "regiment cost requires a numeric literal or a static named price"
   },
   {
     "path": "common/men_at_arms_types/tiger_regiment_costs.txt",
     "marker": "high_maintenance_cost = { gold = {",
     "key": "validation",
     "severity": "error",
-    "contains": "regiment cost requires a numeric literal or a named script value"
+    "contains": "regiment cost requires a numeric literal or a static named price"
   },
   {
     "path": "common/men_at_arms_types/tiger_regiment_costs.txt",
@@ -33,5 +33,26 @@
     "key": "missing-item",
     "severity": "error",
     "contains": "tiger_missing_regiment_price"
+  },
+  {
+    "path": "common/men_at_arms_types/tiger_regiment_costs.txt",
+    "marker": "gold = tiger_elite_pikemen_price",
+    "key": "validation",
+    "severity": "error",
+    "contains": "must resolve to a static number"
+  },
+  {
+    "path": "common/men_at_arms_types/tiger_regiment_costs.txt",
+    "marker": "gold = tiger_formula_alias",
+    "key": "validation",
+    "severity": "error",
+    "contains": "must resolve to a static number"
+  },
+  {
+    "path": "common/men_at_arms_types/tiger_regiment_costs.txt",
+    "marker": "gold = tiger_constant_block",
+    "key": "validation",
+    "severity": "error",
+    "contains": "must resolve to a static number"
   }
 ]

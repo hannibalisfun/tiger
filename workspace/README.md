@@ -4,6 +4,7 @@ This branch starts from pharaox's `adapt/ck3-1.20.1.1` at `9f61d918`. The worksp
 
 | Area | Checks |
 | --- | --- |
+| Men-at-arms prices | Purchase and upkeep require a static number. For example, `gold = elite_price` works with `elite_price = 37.5`. A brace-delimited formula at the cost site or in the named definition produces an error. For named formulas, Tiger reports both locations. |
 | Districts and buildings | District and holding definitions, building needs and modifiers, scoped construction, assets, and province history across dates and load layers. |
 | Trade and roads | Goods, categories, county potential goods, toll levels, trader tasks, goods graphics, roads, and road modifiers. Script checks cover market and route operations, monopolies, typed iterator filters, and scope transitions. |
 | Variable maps | Scoped, global, and local storage, key and value lookups, iterators, duration, and quoted macro arguments. Local maps track writes and clears in the call context. Persistent maps combine known write types and leave dynamic writes unconstrained. |

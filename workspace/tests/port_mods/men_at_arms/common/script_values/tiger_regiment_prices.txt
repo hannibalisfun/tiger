@@ -1,1 +1,7 @@
 ﻿tiger_elite_pikemen_price = { value = pikemen_recruitment_cost multiply = 1.5 }
+tiger_formula_alias = tiger_elite_pikemen_price
+tiger_constant_block = { value = 4 }
+tiger_static_price = 37.5
+@base_price = 25
+tiger_computed_price = @[base_price * 1.5]
+tiger_static_alias = tiger_static_price

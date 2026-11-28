@@ -225,7 +225,7 @@ impl MenAtArmsType {
         vd.field_bool("fights_in_main_phase");
 
         for field in &["buy_cost", "low_maintenance_cost", "high_maintenance_cost"] {
-            vd.field_validated_key_block(field, validate_regiment_cost);
+            vd.field_validated_block(field, validate_regiment_cost);
         }
 
         vd.field_validated_block("terrain_bonus", validate_terrain_bonus);
@@ -247,21 +247,30 @@ impl MenAtArmsType {
     }
 }
 
-fn validate_regiment_cost(key: &Token, block: &Block, data: &Everything) {
-    let mut sc = ScopeContext::new(Scopes::Character, key);
+fn validate_regiment_cost(block: &Block, data: &Everything) {
     validate_cost_fields(block, data, |vd, currency| {
         vd.field_validated(currency, |amount, data| {
             let Some(token) = amount.get_value() else {
                 err(ErrorKey::Validation)
-                    .msg("regiment cost requires a numeric literal or a named script value")
+                    .msg("regiment cost requires a numeric literal or a static named price")
                     .loc(amount)
                     .push();
                 return;
             };
             if token.is_number() {
                 token.check_number();
-            } else if data.script_values.exists(token.as_str()) {
-                data.script_values.validate_call(token, data, &mut sc);
+            } else if let Some((definition, value)) =
+                data.script_values.resolve_value_aliases(token, data)
+            {
+                if let Some(number) = value.get_value().filter(|t| t.is_number()) {
+                    number.check_number();
+                } else {
+                    err(ErrorKey::Validation)
+                        .msg(format!("regiment price `{token}` must resolve to a static number"))
+                        .loc_msg(token, "price used here")
+                        .loc_msg(definition, "this definition does not supply a static number")
+                        .push();
+                }
             } else {
                 data.verify_exists(Item::ScriptValue, token);
             }

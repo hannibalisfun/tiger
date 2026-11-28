@@ -10,10 +10,19 @@ armored_footmen = {
 	buy_cost = { gold = tiger_elite_pikemen_price prestige = 10 }
 	low_maintenance_cost = { gold = 0.75 }
 	high_maintenance_cost = { gold = pikemen_high_maint_cost }
-	ai_quality = { value = 10 multiply = 1.5 }
+	ai_quality = { value = tiger_elite_pikemen_price multiply = 1.5 }
 }
 
 light_horsemen = {
 	type = light_cavalry
 	buy_cost = { piety = tiger_missing_regiment_price }
+	low_maintenance_cost = { gold = tiger_formula_alias }
+	high_maintenance_cost = { gold = tiger_constant_block }
+}
+
+armored_horsemen = {
+	type = heavy_cavalry
+	buy_cost = { gold = tiger_static_price }
+	low_maintenance_cost = { gold = tiger_computed_price }
+	high_maintenance_cost = { gold = tiger_static_alias }
 }

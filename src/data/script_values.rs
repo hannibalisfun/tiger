@@ -117,6 +117,31 @@ impl ScriptValues {
         }
     }
 
+    /// Follow bare script-value references in the active load order. A block is
+    /// a formula even when every operand in it is a constant.
+    #[cfg(feature = "ck3")]
+    pub(crate) fn resolve_value_aliases(
+        &self,
+        key: &Token,
+        data: &Everything,
+    ) -> Option<(&Token, &BV)> {
+        let mut item = self.script_values.get(key.as_str())?;
+        let mut seen = crate::helpers::TigerHashSet::default();
+        data.record_caller(Item::ScriptValue, key, Some(&item.key));
+        while let Some(alias) = item.bv.get_value() {
+            if alias.is_number() || alias.is("yes") || alias.is("no") {
+                break;
+            }
+            let Some(next) = self.script_values.get(alias.as_str()) else { break };
+            if !seen.insert(item.key.as_str()) {
+                break;
+            }
+            data.record_caller(Item::ScriptValue, alias, Some(&next.key));
+            item = next;
+        }
+        Some((&item.key, &item.bv))
+    }
+
     pub fn validate_non_dynamic_call(&self, key: &Token, data: &Everything) {
         if let Some(item) = self.script_values.get(key.as_str()) {
             #[cfg(feature = "ck3")]
