@@ -1,0 +1,9 @@
+﻿light_footmen = {
+	type = skirmishers
+	control_value = 2
+}
+
+bowmen = {
+	type = archers
+	control_value = high
+}

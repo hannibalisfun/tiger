@@ -1,0 +1,9 @@
+[
+  {
+    "path": "common/men_at_arms_types/tiger_control_value.txt",
+    "marker": "control_value = high",
+    "key": "validation",
+    "severity": "error",
+    "contains": "expected number"
+  }
+]

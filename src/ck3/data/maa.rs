@@ -220,6 +220,7 @@ impl MenAtArmsType {
 
         vd.field_integer("max");
         validate_maa_stats(&mut vd);
+        vd.field_numeric("control_value");
         vd.field_integer("siege_tier");
         vd.field_bool("fights_in_main_phase");
 
