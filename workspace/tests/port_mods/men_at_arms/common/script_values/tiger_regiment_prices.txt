@@ -1,0 +1,1 @@
+﻿tiger_elite_pikemen_price = { value = pikemen_recruitment_cost multiply = 1.5 }

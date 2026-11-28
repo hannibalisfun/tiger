@@ -1,7 +1,7 @@
 use std::path::PathBuf;
 
 use crate::block::Block;
-use crate::ck3::validate::{validate_cost, validate_maa_stats};
+use crate::ck3::validate::{validate_cost_fields, validate_maa_stats};
 use crate::context::ScopeContext;
 use crate::everything::Everything;
 use crate::fileset::{FileEntry, FileHandler};
@@ -10,7 +10,7 @@ use crate::item::Item;
 use crate::lowercase::Lowercase;
 use crate::parse::ParserMemory;
 use crate::pdxfile::PdxFile;
-use crate::report::{ErrorKey, Severity, warn};
+use crate::report::{ErrorKey, Severity, err, warn};
 use crate::scopes::Scopes;
 use crate::token::Token;
 use crate::tooltipped::Tooltipped;
@@ -225,10 +225,7 @@ impl MenAtArmsType {
         vd.field_bool("fights_in_main_phase");
 
         for field in &["buy_cost", "low_maintenance_cost", "high_maintenance_cost"] {
-            vd.field_validated_key_block(field, |key, block, data| {
-                let mut sc = ScopeContext::new(Scopes::Character, key);
-                validate_cost(block, data, &mut sc);
-            });
+            vd.field_validated_key_block(field, validate_regiment_cost);
         }
 
         vd.field_validated_block("terrain_bonus", validate_terrain_bonus);
@@ -248,6 +245,28 @@ impl MenAtArmsType {
         vd.field_bool("holy_order_fallback");
         vd.field_integer("max_regiments");
     }
+}
+
+fn validate_regiment_cost(key: &Token, block: &Block, data: &Everything) {
+    let mut sc = ScopeContext::new(Scopes::Character, key);
+    validate_cost_fields(block, data, |vd, currency| {
+        vd.field_validated(currency, |amount, data| {
+            let Some(token) = amount.get_value() else {
+                err(ErrorKey::Validation)
+                    .msg("regiment cost requires a numeric literal or a named script value")
+                    .loc(amount)
+                    .push();
+                return;
+            };
+            if token.is_number() {
+                token.check_number();
+            } else if data.script_values.exists(token.as_str()) {
+                data.script_values.validate_call(token, data, &mut sc);
+            } else {
+                data.verify_exists(Item::ScriptValue, token);
+            }
+        });
+    });
 }
 
 pub fn validate_terrain_bonus(block: &Block, data: &Everything) {

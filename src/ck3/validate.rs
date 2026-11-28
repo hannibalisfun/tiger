@@ -100,17 +100,31 @@ pub fn validate_parameter_value(key: &Token, value: &Token) {
 }
 
 pub fn validate_cost(block: &Block, data: &Everything, sc: &mut ScopeContext) {
+    validate_cost_fields(block, data, |vd, currency| {
+        vd.field_script_value(currency, sc);
+    });
+}
+
+pub fn validate_cost_fields(
+    block: &Block,
+    data: &Everything,
+    mut validate_amount: impl FnMut(&mut Validator, &str),
+) {
     let mut vd = Validator::new(block, data);
-    vd.field_script_value("barter_goods", sc);
-    vd.field_script_value("gold", sc);
-    vd.field_script_value("herd", sc);
-    vd.field_script_value("influence", sc);
-    vd.field_script_value("merit", sc);
-    vd.field_script_value("prestige", sc);
-    vd.field_script_value("piety", sc);
-    vd.field_script_value("renown", sc);
-    vd.field_script_value("treasury", sc);
-    vd.field_script_value("treasury_or_gold", sc);
+    for currency in [
+        "barter_goods",
+        "gold",
+        "herd",
+        "influence",
+        "merit",
+        "prestige",
+        "piety",
+        "renown",
+        "treasury",
+        "treasury_or_gold",
+    ] {
+        validate_amount(&mut vd, currency);
+    }
     vd.field_bool("round");
     vd.field_bool("clamp_to_zero");
 }
