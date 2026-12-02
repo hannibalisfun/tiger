@@ -1,0 +1,6 @@
+[
+  {"path":"common/on_action/tiger_modifier_reads.txt","marker":"# unknown block type","key":"unknown-field","severity":"error","contains":"unknown modifier `tiger_unknown_type`"},
+  {"path":"common/on_action/tiger_modifier_reads.txt","marker":"# number used as character","key":"scopes","severity":"warning","contains":"produces value but expected character"},
+  {"path":"common/script_values/tiger_modifier_arithmetic.txt","marker":"# province receiver","key":"scopes","severity":"warning","contains":"is for character but scope seems to be province"},
+  {"path":"common/script_values/tiger_modifier_arithmetic.txt","marker":"# unknown argument","key":"unknown-field","severity":"error","contains":"unknown modifier `tiger_unknown_type`"}
+]

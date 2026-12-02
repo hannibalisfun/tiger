@@ -1,0 +1,17 @@
+﻿on_death = { on_actions = { tiger_modifier_reads } }
+
+tiger_modifier_reads = {
+	effect = {
+		save_scope_as = crafter
+		add_prestige = tiger_modifier_arithmetic
+		if = {
+			limit = {
+				modifier_value = { type = stress_gain_mult value > 1.5 }
+				"scope:crafter.modifier_value(stress_gain_mult)" <= 2.5
+				modifier_value = { type = tiger_unknown_type value > 0 } # unknown block type
+				is_spouse_of = "this.modifier_value(health)" # number used as character
+			}
+			add_prestige = 1
+		}
+	}
+}

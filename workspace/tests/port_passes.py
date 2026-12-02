@@ -16,6 +16,7 @@ PASSES = {
     "flags": ("flag_conversion",),
     "succession": ("succession_appointment",),
     "maa": ("men_at_arms",),
+    "modifier-value": ("modifier_value",),
 }
 
 

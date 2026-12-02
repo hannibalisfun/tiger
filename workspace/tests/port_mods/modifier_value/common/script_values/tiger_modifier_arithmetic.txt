@@ -1,0 +1,11 @@
+﻿tiger_modifier_arithmetic = {
+	add = "this.modifier_value(POD_terrain_heist_suspicion_advantage)"
+	add = "scope:crafter.modifier_value(POD_terrain_crafting_forging_max_combat_roll)"
+	add = {
+		value = 1
+		multiply = "this.modifier_value(POD_terrain_health_advantage)"
+		floor = yes
+	}
+	add = "capital_province.modifier_value(stress_gain_mult)" # province receiver
+	add = "this.modifier_value(tiger_unknown_type)" # unknown argument
+}

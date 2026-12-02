@@ -473,6 +473,9 @@ pub enum ArgumentValue {
     /// The value can be either a Scope or an Item
     #[cfg(any(feature = "ck3", feature = "vic3", feature = "eu5"))]
     ScopeOrItem(Scopes, Item),
+    /// A built-in or generated CK3 character modifier type.
+    #[cfg(feature = "ck3")]
+    CharacterModifier,
     /// The value can be a trait name or `trait|track`.
     #[cfg(feature = "ck3")]
     TraitTrack,

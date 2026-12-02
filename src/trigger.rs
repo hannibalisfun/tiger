@@ -23,7 +23,7 @@ use crate::hoi4::effect_validation::validate_flag_name;
 use crate::hoi4::variables::validate_variable;
 use crate::item::Item;
 use crate::lowercase::Lowercase;
-#[cfg(any(feature = "vic3", feature = "imperator"))]
+#[cfg(any(feature = "ck3", feature = "vic3", feature = "imperator"))]
 use crate::modif::verify_modif_exists;
 use crate::report::{ErrorKey, Severity, err, fatal, tips, warn};
 use crate::scopes::{
@@ -842,6 +842,12 @@ fn match_trigger_bv(
         Trigger::Item(i) => {
             if let Some(token) = bv.expect_value() {
                 data.verify_exists_max_sev(*i, token, max_sev);
+            }
+        }
+        #[cfg(feature = "ck3")]
+        Trigger::Argument(spec) => {
+            if let Some(token) = bv.expect_value() {
+                validate_argument_internal(token, *spec, data, sc);
             }
         }
         Trigger::ScopeOrItem(s, i) => {
@@ -1811,6 +1817,15 @@ fn validate_argument_internal(
 ) {
     match validation {
         ArgumentValue::Item(item) => data.verify_exists(item, arg),
+        #[cfg(feature = "ck3")]
+        ArgumentValue::CharacterModifier => {
+            verify_modif_exists(
+                arg,
+                data,
+                crate::ck3::modif::ModifKinds::Character,
+                Severity::Error,
+            );
+        }
         #[cfg(any(feature = "ck3", feature = "vic3", feature = "eu5"))]
         ArgumentValue::Scope(scope) => {
             let stash = sc.stash_builder();
@@ -2069,6 +2084,9 @@ pub enum Trigger {
     ScopeOkThis(Scopes),
     /// value is chosen from an item type
     Item(Item),
+    /// Block field with the same argument rules as the parenthesized trigger.
+    #[cfg(feature = "ck3")]
+    Argument(ArgumentValue),
     ScopeOrItem(Scopes, Item),
     /// value is chosen from a list given here
     Choice(&'static [&'static str]),

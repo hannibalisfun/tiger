@@ -108,7 +108,7 @@ cargo test --locked -p tiger-lib
 
 The live acceptance command checks the exact five fixture diagnostics and their source lines, seven optional Silver Pack references with Camp Pressure and PoD alone, and zero warnings or errors with all three siblings. The fixture also exercises the valid district and trigger forms. The runner tests use a temporary game fixture to exercise baseline reuse, invalidation, and failure handling. These checks require no changes to the installed game, the reference snapshots, or the mods under test.
 
-To rerun one area, add `--pass districts`, `--pass trade`, `--pass maps`, `--pass gui`, `--pass flags`, `--pass succession`, or `--pass maa` to `port_passes.py`. The fixtures use the public runner and PoD as a parent. Each expected error has a source marker, diagnostic key and message check. Any additional warning or error fails the pass.
+To rerun one area, add `--pass districts`, `--pass trade`, `--pass maps`, `--pass gui`, `--pass flags`, `--pass succession`, `--pass maa`, or `--pass modifier-value` to `port_passes.py`. The fixtures use the public runner and PoD as a parent. Each expected error has a source marker, diagnostic key and message check. Any additional warning or error fails the pass.
 
 The combat fixture checks flag values reached through a saved object, a chain of variables, a guarded read and an expanded macro. A direct `set_variable` copy preserves the flag, including `value = scope:candidate_slot.var:combat_team`. Saving a literal such as `flag:player` or a numeric script value also passes. The diagnostic requires local evidence from a write, a guard or a later flag comparison. Across opaque calls and uncertain branches, a conversion can remain undetected.
 
