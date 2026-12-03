@@ -1,0 +1,16 @@
+﻿tiger_succession_order_cases = {
+	title:k_england = {
+		OR = {
+			has_order_of_succession = inheritance
+			has_order_of_succession = election
+			has_order_of_succession = appointment
+			has_order_of_succession = theocratic
+			has_order_of_succession = company
+			has_order_of_succession = generate
+			has_order_of_succession = generate_from_template
+			has_order_of_succession = player_heir
+			has_order_of_succession = noble_family
+			has_order_of_succession = partition
+		}
+	}
+}

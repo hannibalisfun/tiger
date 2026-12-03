@@ -13,6 +13,18 @@ use crate::token::Token;
 use crate::tooltipped::Tooltipped;
 use crate::validator::Validator;
 
+pub(crate) const SUCCESSION_ORDERS: &[&str] = &[
+    "inheritance",
+    "election",
+    "appointment",
+    "theocratic",
+    "company",
+    "generate",
+    "generate_from_template",
+    "player_heir",
+    "noble_family",
+];
+
 #[derive(Clone, Debug)]
 pub struct LawGroup {}
 
@@ -145,20 +157,7 @@ impl DbKind for Law {
 
         vd.field_validated_block("succession", |block, data| {
             let mut vd = Validator::new(block, data);
-            vd.field_choice(
-                "order_of_succession",
-                &[
-                    "inheritance",
-                    "election",
-                    "appointment",
-                    "theocratic",
-                    "company",
-                    "generate",
-                    "generate_from_template",
-                    "player_heir",
-                    "noble_family",
-                ],
-            );
+            vd.field_choice("order_of_succession", SUCCESSION_ORDERS);
             let order_of_succession =
                 block.get_field_value("order_of_succession").map_or("none", Token::as_str);
 

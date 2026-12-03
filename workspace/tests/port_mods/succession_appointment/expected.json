@@ -5,5 +5,12 @@
     "key": "validation",
     "severity": "error",
     "contains": "expected yes or no"
+  },
+  {
+    "path": "common/scripted_triggers/tiger_succession_orders.txt",
+    "marker": "has_order_of_succession = partition",
+    "key": "validation",
+    "severity": "warning",
+    "contains": "unknown value partition for has_order_of_succession"
   }
 ]

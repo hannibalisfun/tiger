@@ -1,6 +1,7 @@
 use std::sync::LazyLock;
 
 use crate::ck3::data::districts::DISTRICT_SLOT_TYPES;
+use crate::ck3::data::laws::SUCCESSION_ORDERS;
 use crate::ck3::tables::misc::{
     AGENT_SLOT_CONTRIBUTION_TYPE, ARTIFACT_RARITIES, GOVERNMENT_RULES, LEGEND_QUALITY,
     OUTBREAK_INTENSITIES, TITLE_HISTORY_TYPES,
@@ -1357,7 +1358,7 @@ const TRIGGER: &[(Scopes, &str, Trigger)] = &[
         ]),
     ),
     (Scopes::Character, "has_opposite_relation", Item(Item::Relation)),
-    (Scopes::LandedTitle, "has_order_of_succession", Choice(&["election", "appointment"])),
+    (Scopes::LandedTitle, "has_order_of_succession", Choice(SUCCESSION_ORDERS)),
     (
         Scopes::Character,
         "has_original_first_name",
