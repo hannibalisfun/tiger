@@ -1,0 +1,45 @@
+﻿on_death = { on_actions = { tiger_confederation_api } }
+
+tiger_confederation_api = {
+	effect = {
+		create_confederation = {
+			name = confederation_type_trade_league_name
+			type = confederation_type:trade_league
+			leading_title = primary_title
+		}
+		scope:new_confederation = {
+			add_confederation_member_title = root.primary_title
+			set_leading_title = root.primary_title
+			if = {
+				limit = {
+					is_title_based = yes
+					has_leading_title = yes
+					leading_title = { is_leading_title = yes }
+					any_confederation_member = {
+						primary_title.title_confederation = prev
+						can_confederation_member_join_war_against = root
+					}
+				}
+				change_cohesion = tiger_league_county_opinion
+			}
+			clear_leading_title = no
+			clear_leading_title = yes
+			remove_confederation_member_title = root.primary_title
+			add_confederation_member_title = leading_title.holder # character as member title
+		}
+		create_confederation = {
+			name = confederation_type_trade_league_name
+			leader = house
+			leading_title = primary_title.holder # character as founding title
+		}
+		scope:new_confederation = { clear_leading_house = no }
+		if = {
+			limit = {
+				capital_county = { popular_opinion > 0 }
+				capital_province = { popular_opinion > 0 } # province as county
+				can_confederation_member_join_war_against = primary_title # title as war target
+			}
+			add_prestige = 1
+		}
+	}
+}

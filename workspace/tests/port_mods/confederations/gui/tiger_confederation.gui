@@ -1,0 +1,17 @@
+﻿window = {
+	name = "tiger_confederation_gui"
+	text_single = { text = "[GetPlayer.GetConfederation.GetLeadingTitle.GetName]" }
+	text_single = { text = "[Confederation.GetCohesionPerTitle(Title.Self)]" }
+	text_single = { text = "[ConfederationWindow.GetTitleMilitaryStrengthTooltip(Title.Self)]" }
+	widget = { onmousehierarchyenter = "[ConfederationWindow.SetHoveredTitle(Title.Self)]" }
+	widget = { visible = "[GetConfederationType('tiger_title_league').IsTitleBasedConfederation]" }
+	text_single = { text = "[Confederation.MakeScope.ScriptValue('gdp_confederation_title_member_count_value')]" }
+	button = { enabled = "[GetScriptedGui('tiger_league_gui').IsValid(GuiScope.SetRoot(Confederation.MakeScope).End)]" }
+	button = { enabled = "[GetScriptedGui('tiger_league_type_gui').IsValid(GuiScope.SetRoot(ConfederationType.MakeScope).End)]" }
+	button = { enabled = "[GetScriptedGui('tiger_league_gui').IsValid(GuiScope.SetRoot(ConfederationType.MakeScope).End)]" } # type used as league
+	button = { enabled = "[GetScriptedGui('tiger_league_type_gui').IsValid(GuiScope.SetRoot(Confederation.MakeScope).End)]" } # league used as type
+	text_single = { text = "[Confederation.GetCohesionPerTitle(GetPlayer)]" }
+	text_single = { text = "[ConfederationWindow.GetTitleMilitaryStrengthTooltip(GetPlayer)]" }
+	widget = { onmousehierarchyenter = "[ConfederationWindow.SetHoveredTitle(GetPlayer)]" }
+	widget = { visible = "[GetConfederationType('tiger_unknown_confederation_type').IsTitleBasedConfederation]" }
+}

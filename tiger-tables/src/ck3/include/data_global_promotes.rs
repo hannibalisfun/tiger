@@ -103,7 +103,7 @@
     ("GetCharacterInteractionCategoryByIndex", Args::Args(&[DType(Unknown)]), Ck3(CharacterInteractionCategory)),
     ("GetCharacterMemoryType", Args::Args(&[DType(Unknown)]), Ck3(CharacterMemoryType)),
     ("GetConfederationAspiration", Args::Args(&[DType(Unknown)]), Ck3(ConfederationAspiration)),
-    ("GetConfederationType", Args::Args(&[DType(Unknown)]), Ck3(ConfederationType)),
+    ("GetConfederationType", Args::Args(&[IType(Item::ConfederationType)]), Ck3(ConfederationType)),
     ("GetConnectionArrowType", Args::Args(&[DType(Unknown)]), Ck3(ConnectionArrowType)),
     ("GetCouncilPositionType", Args::Args(&[DType(Unknown)]), Ck3(CouncilPositionType)),
     ("GetCouncilTaskType", Args::Args(&[DType(CString)]), Ck3(CouncilTaskType)),

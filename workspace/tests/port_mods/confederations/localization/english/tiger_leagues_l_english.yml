@@ -1,0 +1,9 @@
+﻿l_english:
+ confederation_type_tiger_title_league_name: "Title league"
+ tiger_title_league_level_00: "Divided"
+ tiger_title_league_level_01: "United"
+ confederation_type_tiger_house_bloc_name: "House bloc"
+ tiger_house_bloc_level_00: "Divided"
+ tiger_house_bloc_level_01: "United"
+ confederation_type_tiger_character_confederation_name: "Character confederation"
+ confederation_type_tiger_bad_confederation_name: "Invalid confederation"

@@ -19,6 +19,7 @@ PASSES = {
     "modifier-value": ("modifier_value",),
     "scope-lists": ("mixed_scope_lists",),
     "scripted-gui": ("scripted_gui_roots",),
+    "confederations": ("confederations",),
 }
 
 

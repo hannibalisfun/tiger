@@ -1,0 +1,9 @@
+﻿tiger_league_gui = {
+	scope = confederation
+	is_valid = { always = yes }
+}
+
+tiger_league_type_gui = {
+	scope = confederation_type
+	is_valid = { always = yes }
+}

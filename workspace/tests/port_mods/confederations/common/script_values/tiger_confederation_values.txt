@@ -1,0 +1,4 @@
+﻿tiger_league_county_opinion = {
+	value = leading_title.holder.capital_county.popular_opinion
+	add = gdp_confederation_title_member_count_value
+}

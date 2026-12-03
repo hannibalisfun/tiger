@@ -1,0 +1,18 @@
+[
+  {"path":"common/confederation_types/tiger_leagues.txt","marker":"province modifier on a character","key":"modifiers","severity":"error","contains":"expected character"},
+  {"path":"common/confederation_types/tiger_leagues.txt","marker":"title callback receiving a character trigger","key":"scopes","severity":"warning","contains":"is for character but scope seems to be landed title"},
+  {"path":"common/confederation_types/tiger_leagues.txt","marker":"war enemy receiving a title trigger","key":"scopes","severity":"warning","contains":"is for landed title but scope seems to be character"},
+  {"path":"common/confederation_types/tiger_leagues.txt","marker":"title recipient on a house bloc","key":"validation","severity":"error","contains":"only for title based confederations"},
+  {"path":"common/confederation_types/tiger_leagues.txt","marker":"unsupported base","key":"choice","severity":"error","contains":"expected one of character, house, title"},
+  {"path":"common/confederation_types/tiger_leagues.txt","marker":"invalid frame","key":"validation","severity":"error","contains":"expected integer"},
+  {"path":"common/on_action/tiger_confederation_api.txt","marker":"character as member title","key":"scopes","severity":"warning","contains":"landed title"},
+  {"path":"common/on_action/tiger_confederation_api.txt","marker":"character as founding title","key":"scopes","severity":"warning","contains":"landed title"},
+  {"path":"common/on_action/tiger_confederation_api.txt","marker":"province as county","key":"scopes","severity":"warning","contains":"province"},
+  {"path":"common/on_action/tiger_confederation_api.txt","marker":"title as war target","key":"scopes","severity":"warning","contains":"character"},
+  {"path":"gui/tiger_confederation.gui","marker":"# type used as league","key":"scopes","contains":"SetRoot scope does not match"},
+  {"path":"gui/tiger_confederation.gui","marker":"# league used as type","key":"scopes","contains":"SetRoot scope does not match"},
+  {"path":"gui/tiger_confederation.gui","marker":"GetCohesionPerTitle(GetPlayer)","key":"datafunctions","contains":"Title"},
+  {"path":"gui/tiger_confederation.gui","marker":"GetTitleMilitaryStrengthTooltip(GetPlayer)","key":"datafunctions","contains":"Title"},
+  {"path":"gui/tiger_confederation.gui","marker":"SetHoveredTitle(GetPlayer)","key":"datafunctions","contains":"Title"},
+  {"path":"gui/tiger_confederation.gui","marker":"tiger_unknown_confederation_type","key":"missing-item","contains":"tiger_unknown_confederation_type"}
+]

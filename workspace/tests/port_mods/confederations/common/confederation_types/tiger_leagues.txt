@@ -1,0 +1,56 @@
+﻿tiger_title_league = {
+	diplomatic_icon_frame_index = 6
+	confederation_base = title
+	cohesion_base_change_per_title_monthly = {
+		value = cohesion
+		add = scope:title.holder.age
+	}
+	cohesion_level = {
+		cohesion_threshold = 25
+		leading_title_holder = { prowess = 1 }
+		leading_title_noble_family = { max_trade_routes = 1 }
+		leading_title_landed_vassal = { prowess = 1 }
+		member_title_holder = { prowess = 1 }
+		member_title_noble_family = {
+			max_trade_routes = 1
+			prosperity_growth_factor_per_province_size_level = 1 # province modifier on a character
+		}
+		member_title_landed_vassal = { prowess = 1 }
+	}
+	can_receive_modifiers_from_confederation = {
+		scope:character = { is_adult = yes }
+		exists = scope:house
+	}
+	is_valid_member_title = {
+		scope:title = {
+			tier >= tier_county
+			is_adult = yes # title callback receiving a character trigger
+		}
+	}
+	on_member_title_joined = { change_cohesion = scope:title.holder.age }
+	on_member_title_left = { scope:title.holder = { add_prestige = 1 } }
+	member_would_join_war = {
+		cohesion >= 20
+		scope:ally = { is_at_war = no }
+		scope:enemy = { is_at_war = yes }
+		scope:enemy = { tier >= tier_county } # war enemy receiving a title trigger
+	}
+}
+
+tiger_house_bloc = {
+	confederation_base = house
+	cohesion_level = {
+		cohesion_threshold = 20
+		leading_house_head = { prowess = 1 }
+		leading_title_holder = { prowess = 1 } # title recipient on a house bloc
+	}
+}
+
+tiger_character_confederation = {
+	is_valid_member_character = { scope:character = { is_adult = yes } }
+}
+
+tiger_bad_confederation = {
+	confederation_base = dynasty # unsupported base
+	diplomatic_icon_frame_index = many # invalid frame
+}

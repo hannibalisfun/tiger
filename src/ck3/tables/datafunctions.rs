@@ -97,6 +97,8 @@ const DATATYPE_AND_SCOPE: &[(Datatype, Scopes)] = &[
     (Ck3(CasusBelliItem), Scopes::CasusBelli),
     (Ck3(Dynasty), Scopes::Dynasty),
     (Ck3(DynastyHouse), Scopes::DynastyHouse),
+    (Ck3(Confederation), Scopes::Confederation),
+    (Ck3(ConfederationType), Scopes::ConfederationType),
     (Ck3(Faction), Scopes::Faction),
     (Ck3(Culture), Scopes::Culture),
     (Ck3(Army), Scopes::Army),
