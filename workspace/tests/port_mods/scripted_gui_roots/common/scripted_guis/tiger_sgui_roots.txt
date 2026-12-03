@@ -1,0 +1,13 @@
+﻿tiger_sgui_player = {
+	is_valid = { is_adult = yes }
+	effect = { add_prestige = 1 }
+}
+
+tiger_sgui_declared_artifact = {
+	scope = artifact
+	is_valid = { is_adult = yes } # declared artifact
+}
+
+tiger_sgui_dynamic_execution = {
+	effect = { set_max_durability = 30 } # executed by player
+}

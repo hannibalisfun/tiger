@@ -1,0 +1,10 @@
+﻿window = {
+	name = "tiger_sgui_callers"
+	button = {
+		enabled = "[GetScriptedGui('tiger_sgui_player').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+		onclick = "[PlayerGuiExecute('tiger_sgui_player')]"
+	}
+	button = {
+		onclick = "[PlayerGuiExecute('tiger_sgui_dynamic_execution')]"
+	}
+}

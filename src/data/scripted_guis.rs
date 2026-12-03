@@ -35,7 +35,9 @@ impl ScriptedGui {
 impl DbKind for ScriptedGui {
     fn validate(&self, key: &Token, block: &Block, data: &Everything) {
         let mut vd = Validator::new(block, data);
-        let mut sc = ScopeContext::new(Scopes::None, key);
+        // A CK3 GUI caller can supply its root through GuiScope.SetRoot.
+        let root = if Game::is_ck3() { Scopes::all() } else { Scopes::None };
+        let mut sc = ScopeContext::new(root, key);
         if let Some(token) = vd.field_value("scope") {
             if let Some(scope) = Scopes::from_snake_case(token.as_str()) {
                 sc = ScopeContext::new(scope, token);

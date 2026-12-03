@@ -1,0 +1,4 @@
+[
+  {"path":"common/scripted_guis/tiger_sgui_roots.txt","marker":"# declared artifact","key":"scopes","severity":"warning","contains":"is for character but scope seems to be artifact"},
+  {"path":"common/scripted_guis/tiger_sgui_roots.txt","marker":"# executed by player","key":"scopes","severity":"warning","contains":"is for artifact but scope seems to be character"}
+]
