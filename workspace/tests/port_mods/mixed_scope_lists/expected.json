@@ -1,0 +1,16 @@
+[
+  {
+    "path": "common/on_action/tiger_mixed_scope_lists.txt",
+    "marker": "# rite as iterator input",
+    "key": "scopes",
+    "severity": "warning",
+    "contains": "is for faith but scope seems to be rite"
+  },
+  {
+    "path": "common/on_action/tiger_mixed_scope_lists.txt",
+    "marker": "# neither member type is a character",
+    "key": "scopes",
+    "severity": "warning",
+    "contains": "is for character but scope seems to be faith or rite"
+  }
+]

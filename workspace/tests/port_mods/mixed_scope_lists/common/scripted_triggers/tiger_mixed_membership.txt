@@ -1,0 +1,7 @@
+﻿tiger_faith_or_rite_member = {
+	faith:derechchaim = {
+		add_to_temporary_list = tiger_liturgy
+		any_faith_rite = { count = all add_to_temporary_list = tiger_liturgy }
+	}
+	is_in_list = tiger_liturgy
+}

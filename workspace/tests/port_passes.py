@@ -17,6 +17,7 @@ PASSES = {
     "succession": ("succession_appointment",),
     "maa": ("men_at_arms",),
     "modifier-value": ("modifier_value",),
+    "scope-lists": ("mixed_scope_lists",),
 }
 
 

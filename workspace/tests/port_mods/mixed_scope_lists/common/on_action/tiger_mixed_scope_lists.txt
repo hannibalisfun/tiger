@@ -1,0 +1,25 @@
+﻿on_death = { on_actions = { tiger_mixed_scope_lists } }
+
+tiger_mixed_scope_lists = {
+	trigger = {
+		faith:derechchaim = {
+			tiger_faith_or_rite_member = yes
+			main_rite = {
+				tiger_faith_or_rite_member = yes
+				any_faith_rite = { always = yes } # rite as iterator input
+			}
+		}
+		tiger_faith_or_rite_member = no # a character cannot be in this list
+		is_adult = yes
+	}
+	effect = {
+		add_to_list = { name = tiger_entries value = faith:derechchaim.main_rite }
+		tiger_append_liturgy_faith = yes
+		if = {
+			limit = {
+				any_in_list = { list = tiger_entries is_adult = yes } # neither member type is a character
+			}
+			add_prestige = 1
+		}
+	}
+}

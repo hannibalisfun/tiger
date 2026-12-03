@@ -1,0 +1,3 @@
+﻿tiger_append_liturgy_faith = {
+	faith:derechchaim = { add_to_list = tiger_entries }
+}

@@ -57,7 +57,11 @@ pub fn validate_add_to_list(
                 && let Some(name) = vd.field_value("name")
             {
                 validate_identifier(name, "list name", Severity::Error);
-                let target_scopes = sc.local_list_scopes(name.as_str(), data);
+                let target_scopes = if Game::is_ck3() {
+                    Scopes::all_but_none()
+                } else {
+                    sc.local_list_scopes(name.as_str(), data)
+                };
                 let outscopes = validate_target_ok_this(&target, data, sc, target_scopes);
                 sc.define_or_expect_list(name, outscopes, data, temp);
             }

@@ -555,9 +555,11 @@ impl ScopeContext {
         reason: Reason,
         temp: Temporary,
     ) {
-        if let Some(&(idx, _)) = self.scope_list_names.get(name) {
-            Self::break_chains_to(&mut self.named, idx);
-            self.named[idx] = ScopeEntry::Scope(scopes, reason);
+        if let Some((idx, t)) = self.scope_list_names.get_mut(name) {
+            *t = temp;
+            Self::break_chains_to(&mut self.named, *idx);
+            self.named[*idx] = ScopeEntry::Scope(scopes, reason);
+            self.is_input[*idx] = None;
         } else {
             self.scope_list_names.insert(name, (self.named.len(), temp));
             self.named.push(ScopeEntry::Scope(scopes, reason));
@@ -569,10 +571,6 @@ impl ScopeContext {
     /// supplied by the game engine.
     ///
     /// The associated `token` will be used in error reports related to this list.
-    ///
-    /// Lists and named scopes exist in different namespaces, but under the hood
-    /// `ScopeContext` treats them the same. This means that lists are expected to
-    /// contain items of a single scope type, which sometimes leads to false positives.
     pub fn define_list<T: Into<Token>>(&mut self, name: &'static str, scopes: Scopes, token: T) {
         self.define_list_internal(name, scopes, Reason::Builtin(token.into()), Temporary::No);
     }
@@ -612,10 +610,13 @@ impl ScopeContext {
         }
     }
 
-    /// If list `name` exists, narrow its scope type down to `this` and narrow the `this` scope
-    /// types down to the existing list.
-    /// Otherwise, define it as having the same scope type as `this`.
+    /// Add the current scope to the named list.
     pub fn define_or_expect_list_this(&mut self, name: &Token, data: &Everything, temp: Temporary) {
+        if Game::is_ck3() {
+            let (scope, reason) = self.scopes_reason(data);
+            self.append_list_scopes(name.as_str(), scope, reason.clone(), temp, data);
+            return;
+        }
         if let Some((idx, t)) = self.scope_list_names.get_mut(name.as_str()) {
             *t = temp;
             let idx = *idx;
@@ -636,8 +637,7 @@ impl ScopeContext {
         }
     }
 
-    /// If list `name` exists, narrow its scope type down to the given scopes.
-    /// Otherwise, define it as having the given scopes.
+    /// Add an explicitly scoped value to the named list.
     #[allow(dead_code)]
     pub fn define_or_expect_list(
         &mut self,
@@ -646,6 +646,10 @@ impl ScopeContext {
         data: &Everything,
         temp: Temporary,
     ) {
+        if Game::is_ck3() {
+            self.append_list_scopes(name.as_str(), scope, Reason::Token(name.clone()), temp, data);
+            return;
+        }
         if let Some((idx, t)) = self.scope_list_names.get_mut(name.as_str()) {
             *t = temp;
             let idx = *idx;
@@ -659,6 +663,23 @@ impl ScopeContext {
             self.named.push(ScopeEntry::Scope(scope, Reason::Token(name.clone())));
             self.is_input.push(None);
         }
+    }
+
+    /// CK3 named lists may contain several types. Appending an entry never narrows its source.
+    fn append_list_scopes(
+        &mut self,
+        name: &'static str,
+        mut scopes: Scopes,
+        reason: Reason,
+        temp: Temporary,
+        data: &Everything,
+    ) {
+        if let Some(&(idx, lifetime)) = self.scope_list_names.get(name)
+            && lifetime != Temporary::Wiped
+        {
+            scopes |= self.resolve_named(idx, data).0;
+        }
+        self.define_list_internal(name, scopes, reason, temp);
     }
 
     /// If local variable list `name` exists, narrow its scope type down to the given scopes.
@@ -678,13 +699,13 @@ impl ScopeContext {
     }
 
     /// Expect list `name` to be known and (with strict scopes) warn if it isn't.
-    /// Narrow the type of `this` down to the list's type.
+    /// In CK3 a membership test may simply return false for the current scope.
     pub fn expect_list(&mut self, name: &Token, data: &Everything) {
         if let Some((idx, t)) = self.scope_list_names.get(name.as_str()) {
             if *t == Temporary::Wiped {
                 let msg = format!("list `{name}` was temporary and is no longer available here");
                 err(ErrorKey::TemporaryScope).weak().msg(msg).loc(name).push();
-            } else {
+            } else if !Game::is_ck3() {
                 let (s, reason) = self.resolve_named(*idx, data);
                 let reason = reason.clone(); // TODO: remove need to clone
                 self.expect3(s, &reason, name, THIS, "list", data);
@@ -937,9 +958,16 @@ impl ScopeContext {
     /// Replace the `this` in a temporary scope level with a reference to the scope type of the
     /// list `name`.
     #[cfg(feature = "jomini")]
-    pub fn replace_list_entry(&mut self, name: &Token) {
-        *self.scope_stack.last_mut().unwrap() =
-            ScopeEntry::Named(self.named_list_index(name.as_str(), name));
+    pub fn replace_list_entry(&mut self, name: &Token, data: &Everything) {
+        let idx = self.named_list_index(name.as_str(), name);
+        // Narrowing one iterated member must preserve the other possible entry types.
+        let entry = if Game::is_ck3() && self.is_input[idx].is_none() {
+            let (scopes, reason) = self.resolve_named(idx, data);
+            ScopeEntry::Scope(scopes, reason.clone())
+        } else {
+            ScopeEntry::Named(idx)
+        };
+        *self.scope_stack.last_mut().unwrap() = entry;
     }
 
     /// Replace the `this` in a temporary scope level with a reference to the scope type of the
@@ -1585,7 +1613,14 @@ impl ScopeContext {
                         );
                         err(ErrorKey::TemporaryScope).weak().msg(msg).loc(key).push();
                     }
-                    self.expect_named3(idx, s, reason, key, &report, data);
+                    if Game::is_ck3() && self.is_input[idx].is_none() {
+                        let mut entry = self.named[idx].clone();
+                        Self::expect_check3(&mut entry, s, reason, key, &report, data);
+                    } else {
+                        self.expect_named3(idx, s, reason, key, &report, data);
+                    }
+                } else if Game::is_ck3() && otemp != Temporary::Wiped {
+                    self.append_list_scopes(name, s, reason.clone(), otemp, data);
                 } else {
                     // Their lists now become our lists.
                     self.scope_list_names.get_mut(name).unwrap().1 = otemp;

@@ -516,7 +516,7 @@ pub fn validate_inside_iterator(
         vd.req_field_one_of(&["list", "variable"]);
         if let Some(token) = vd.field_value("list") {
             sc.expect_list(token, data);
-            sc.replace_list_entry(token);
+            sc.replace_list_entry(token, data);
         }
         if let Some(token) = vd.field_value("variable") {
             sc.replace_variable_list_entry(token);
