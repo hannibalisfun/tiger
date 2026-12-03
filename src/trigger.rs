@@ -2000,10 +2000,8 @@ pub fn validate_argument(
             Game::Hoi4 => unreachable!(),
         };
 
-    if let Some((inscopes, validation, outscopes)) = scope_trigger_complex(&func_lc) {
-        sc.expect(inscopes, &Reason::Token(func.clone()), data);
-        validate_argument_internal(arg, validation, data, sc);
-        sc.replace(outscopes, func.clone());
+    if let Some(signature) = scope_trigger_complex(&func_lc) {
+        validate_complex_trigger(func, arg, signature, data, sc);
     } else if let Some(entry) = scope_prefix(func) {
         validate_argument_scope(part_flags, entry, part, func, arg, data, sc);
     } else {
@@ -2040,10 +2038,8 @@ pub fn validate_prefix(
     }
 
     let prefix_lc = prefix.as_str().to_ascii_lowercase();
-    if let Some((inscopes, validation, outscopes)) = scope_trigger_complex(&prefix_lc) {
-        sc.expect(inscopes, &Reason::Token(prefix.clone()), data);
-        validate_argument_internal(arg, validation, data, sc);
-        sc.replace(outscopes, prefix.clone());
+    if let Some(signature) = scope_trigger_complex(&prefix_lc) {
+        validate_complex_trigger(prefix, arg, signature, data, sc);
         true
     } else if let Some(entry) = scope_prefix(prefix) {
         validate_argument_scope(part_flags, entry, part, prefix, arg, data, sc);
@@ -2053,6 +2049,24 @@ pub fn validate_prefix(
         err(ErrorKey::Validation).msg(msg).loc(prefix).push();
         false
     }
+}
+
+fn validate_complex_trigger(
+    func: &Token,
+    arg: &Token,
+    (input, argument, output): (Scopes, ArgumentValue, Scopes),
+    data: &Everything,
+    sc: &mut ScopeContext,
+) {
+    #[cfg(feature = "ck3")]
+    let deferred = argument == ArgumentValue::CharacterModifier && sc.defer_modifier_read(func);
+    #[cfg(not(feature = "ck3"))]
+    let deferred = false;
+    if !deferred {
+        sc.expect(input, &Reason::Token(func.clone()), data);
+    }
+    validate_argument_internal(arg, argument, data, sc);
+    sc.replace(output, func.clone());
 }
 
 /// A description of the constraints on the right-hand side of a given trigger.

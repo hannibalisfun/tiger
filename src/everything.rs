@@ -963,6 +963,8 @@ impl Everything {
         self.localization.validate_pass2(self);
         #[cfg(feature = "ck3")]
         self.variables.optional.report();
+        #[cfg(feature = "ck3")]
+        self.script_values.modifier_diagnostics.report();
     }
 
     pub fn check_rivers(&mut self) {

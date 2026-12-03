@@ -10,6 +10,9 @@ use crate::report::{ErrorKey, ReportBuilderFull, err, warn};
 use crate::scopes::Scopes;
 use crate::token::Token;
 
+#[cfg(feature = "ck3")]
+pub(crate) mod modifier_reads;
+
 /// When reporting an unknown scope, list alternative scope names if there are not more than this.
 const MAX_SCOPE_NAME_LIST: usize = 6;
 
@@ -17,6 +20,8 @@ const MAX_SCOPE_NAME_LIST: usize = 6;
 /// currently being validated.
 #[derive(Clone, Debug)]
 pub struct ScopeContext {
+    #[cfg(feature = "ck3")]
+    pub(crate) modifier_reads: modifier_reads::ReadContext,
     #[cfg(feature = "ck3")]
     pub(crate) optional: crate::ck3::optional_variables::Flow,
     /// `scope_stack` contains all known previous scopes, with `this` at the end. The oldest scope
@@ -250,6 +255,8 @@ impl ScopeContext {
         let token = token.into();
         ScopeContext {
             #[cfg(feature = "ck3")]
+            modifier_reads: Default::default(),
+            #[cfg(feature = "ck3")]
             optional: Default::default(),
             scope_stack: vec![ScopeEntry::Rootref],
             root: ScopeEntry::Scope(root, Reason::Builtin(token.clone())),
@@ -281,6 +288,8 @@ impl ScopeContext {
     pub fn new_unrooted<T: Into<Token>>(this: Scopes, token: T) -> Self {
         let token = token.into();
         ScopeContext {
+            #[cfg(feature = "ck3")]
+            modifier_reads: Default::default(),
             #[cfg(feature = "ck3")]
             optional: Default::default(),
             scope_stack: vec![ScopeEntry::Scope(this, Reason::Token(token.clone()))],
@@ -1535,6 +1544,8 @@ impl ScopeContext {
         if self.no_warn {
             return;
         }
+        #[cfg(feature = "ck3")]
+        self.check_modifier_calls(other, key, data);
         // Compare restrictions on `root`
         match other.root {
             ScopeEntry::Scope(scopes, ref token) => {

@@ -20,6 +20,8 @@ use crate::variables::Variables;
 #[derive(Debug, Default)]
 pub struct ScriptValues {
     #[cfg(feature = "ck3")]
+    pub(crate) modifier_diagnostics: crate::context::modifier_reads::Diagnostics,
+    #[cfg(feature = "ck3")]
     pub(crate) lookup: Option<crate::lookup::DefinitionHistory>,
     scope_overrides: TigerHashMap<&'static str, Scopes>,
     script_values: TigerHashMap<&'static str, ScriptValue>,
@@ -235,6 +237,7 @@ impl ScriptValue {
             #[cfg(feature = "ck3")]
             {
                 our_sc.optional.script = Some(self.key.loc);
+                our_sc.modifier_reads.in_value = crate::game::Game::is_ck3();
             }
             our_sc.set_strict_scopes(false);
             if self.scope_override.is_some() {

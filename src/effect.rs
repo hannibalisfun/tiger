@@ -284,7 +284,13 @@ pub fn validate_effect_field(
                 }
                 #[cfg(feature = "jomini")]
                 if Game::is_jomini() {
+                    #[cfg(feature = "ck3")]
+                    let previous = sc.modifier_argument_scope(inscopes, key);
                     validate_script_value(bv, data, sc);
+                    #[cfg(feature = "ck3")]
+                    {
+                        sc.modifier_reads.argument = previous;
+                    }
                 }
                 // TODO HOI4
             }
