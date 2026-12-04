@@ -9,7 +9,7 @@ use crate::lookup::location;
 use crate::lookup_callers::{Owners, expansion_chain};
 use crate::{Everything, Item, Loc, Token};
 
-// Sorted names marked "From Code: Yes" in the CK3 1.21.0 on_actions.log export.
+// Sorted names marked "From Code: Yes" in the CK3 1.21.1 on_actions.log export.
 static ENGINE_HOOKS: LazyLock<BTreeSet<&str>> =
     LazyLock::new(|| include_str!("ck3/tables/engine_on_actions.txt").lines().collect());
 

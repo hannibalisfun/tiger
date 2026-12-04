@@ -1,0 +1,47 @@
+﻿tiger_patch_effects = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_castle_view.dds" }
+	decision_group_type = pod_splat
+	ai_check_interval = 0
+	cooldown = { years = 2 }
+	cooldown_on_execute = no
+	is_valid = {
+		is_realm_treasury_budget_controller = yes
+		is_treasury_budget_controller = no
+		has_duchy_capital_district = yes # district check on a character
+		capital_province = {
+			has_duchy_capital_district = no
+			has_duchy_capital_district_slot = yes
+			has_resource_district = yes
+			has_resource_district_slot = no
+			has_trade_post_district = no
+			has_trade_post_district_slot = yes
+			has_duchy_capital_district_slot = district_type:governance_district # district type as Boolean
+			is_treasury_budget_controller = yes # treasury check on a province
+		}
+	}
+	effect = {
+		add_decision_cooldown = tiger_patch_effects
+		add_decision_cooldown = decision:tiger_patch_effects
+		add_decision_cooldown = decision:tiger_nonexistent_decision # missing cooldown decision
+		set_saint_charges = 0
+		set_saint_charges = { value = 2 add = 1 }
+		set_saint_charges = -1 # negative saint charges
+		disable_rite_divergence = yes
+		create_rite_from_type = { type = roman_rite convert = no }
+		enable_rite_divergence = yes
+		capital_province = {
+			add_duchy_capital_district = governance_district
+			set_duchy_capital_district = district_type:governance_district
+			add_duchy_capital_district = district_type:tiger_nonexistent_district # missing duchy district
+			set_saint_charges = 3 # province is not a saint
+		}
+		set_duchy_capital_district = governance_district # character is not a province
+	}
+}
+
+tiger_bad_cooldown = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_castle_view.dds" }
+	decision_group_type = pod_splat
+	ai_check_interval = 0
+	cooldown_on_execute = sometimes # invalid cooldown flag
+}

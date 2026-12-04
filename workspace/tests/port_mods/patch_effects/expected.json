@@ -1,0 +1,11 @@
+[
+  {"path": "common/decisions/tiger_patch_effects.txt", "marker": "missing cooldown decision", "key": "missing-item", "severity": "error", "contains": "tiger_nonexistent_decision"},
+  {"path": "common/decisions/tiger_patch_effects.txt", "marker": "negative saint charges", "key": "range", "severity": "warning", "contains": "negative"},
+  {"path": "common/decisions/tiger_patch_effects.txt", "marker": "missing duchy district", "key": "missing-item", "severity": "error", "contains": "tiger_nonexistent_district"},
+  {"path": "common/decisions/tiger_patch_effects.txt", "marker": "province is not a saint", "key": "scopes", "severity": "warning", "contains": "character"},
+  {"path": "common/decisions/tiger_patch_effects.txt", "marker": "character is not a province", "key": "scopes", "severity": "warning", "contains": "province"},
+  {"path": "common/decisions/tiger_patch_effects.txt", "marker": "invalid cooldown flag", "key": "validation", "severity": "error", "contains": "yes or no"},
+  {"path": "common/decisions/tiger_patch_effects.txt", "marker": "district check on a character", "key": "scopes", "severity": "warning", "contains": "province"},
+  {"path": "common/decisions/tiger_patch_effects.txt", "marker": "district type as Boolean", "key": "scopes", "severity": "warning", "contains": "district type"},
+  {"path": "common/decisions/tiger_patch_effects.txt", "marker": "treasury check on a province", "key": "scopes", "severity": "warning", "contains": "character"}
+]

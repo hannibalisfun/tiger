@@ -1,0 +1,16 @@
+﻿tiger_patch_region = {
+	provinces = { 4125 }
+	province_modifier = tiger_patch_province
+	county_modifier = tiger_patch_county
+}
+
+tiger_patch_missing_region_modifier = {
+	provinces = { 4125 }
+	county_modifier = tiger_patch_missing_county
+	province_modifier = { supply_limit = 500 } # obsolete inline block
+}
+
+tiger_patch_wrong_region_modifier = {
+	provinces = { 4125 }
+	province_modifier = tiger_patch_character
+}

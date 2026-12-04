@@ -1,0 +1,12 @@
+﻿l_english:
+ tiger_opinion_patch_building: "Test Building"
+ tiger_trade_patch_government: "Test Government"
+ tiger_trade_patch_government_adjective: "Test"
+ tiger_trade_patch_government_realm: "Test Realm"
+ tiger_trade_patch_government_desc: "Test government."
+ tiger_trade_patch_bad_government: "Invalid Test Government"
+ tiger_trade_patch_bad_government_adjective: "Test"
+ tiger_trade_patch_bad_government_realm: "Test Realm"
+ tiger_trade_patch_bad_government_desc: "Invalid government rule."
+ tiger_trade_patch_task: "Test Task"
+ tiger_trade_patch_task_desc: "Test trade route modifier."

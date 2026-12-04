@@ -1,0 +1,12 @@
+﻿tiger_trade_patch_government = {
+	government_rules = { distribution_trade_routes = yes }
+	flags = {
+		government_has_regal_household_district
+		government_regal_household_district_independent_rulers_only
+	}
+	character_modifier = { domicile_internal_build_gold_cost_mult = -0.05 }
+}
+
+tiger_trade_patch_bad_government = {
+	government_rules = { distribution_trade_routes = many } # invalid rule value
+}

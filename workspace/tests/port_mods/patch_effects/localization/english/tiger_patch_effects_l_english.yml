@@ -1,0 +1,9 @@
+﻿l_english:
+ tiger_patch_effects: "$guild_district$"
+ tiger_patch_effects_desc: "$guild_district$"
+ tiger_patch_effects_tooltip: "$guild_district$"
+ tiger_patch_effects_confirm: "$guild_district$"
+ tiger_bad_cooldown: "$guild_district$"
+ tiger_bad_cooldown_desc: "$guild_district$"
+ tiger_bad_cooldown_tooltip: "$guild_district$"
+ tiger_bad_cooldown_confirm: "$guild_district$"

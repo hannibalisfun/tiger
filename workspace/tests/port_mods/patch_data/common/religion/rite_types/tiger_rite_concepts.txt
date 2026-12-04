@@ -1,0 +1,4 @@
+﻿tiger_patch_rite = {
+	name = tiger_patch_rite_name
+	desc = tiger_patch_rite_desc
+}

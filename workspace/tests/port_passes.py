@@ -20,6 +20,7 @@ PASSES = {
     "scope-lists": ("mixed_scope_lists",),
     "scripted-gui": ("scripted_gui_roots",),
     "confederations": ("confederations",),
+    "1.21.1": ("patch_trade", "patch_effects", "patch_data", "patch_contract"),
 }
 
 

@@ -514,7 +514,7 @@ static MODIF_MAP: LazyLock<TigerHashMap<Lowercase<'static>, ModifKinds>> = LazyL
     hash
 });
 
-/// LAST UPDATED CK3 VERSION 1.21.0
+/// LAST UPDATED CK3 VERSION 1.21.1
 /// See `modifiers.log` from the game data dumps.
 /// A `modif` is my name for the things that modifiers modify.
 const MODIF_TABLE: &[(&str, ModifKinds)] = &[
@@ -827,6 +827,7 @@ const MODIF_TABLE: &[(&str, ModifKinds)] = &[
     ("domicile_build_prestige_cost", ModifKinds::Character),
     ("domicile_build_speed", ModifKinds::Character),
     ("domicile_external_slots_capacity_add", ModifKinds::Character),
+    ("domicile_internal_build_gold_cost_mult", ModifKinds::Character),
     ("domicile_monthly_gold_add", ModifKinds::Character),
     ("domicile_monthly_gold_mult", ModifKinds::Character),
     ("domicile_monthly_herd_add", ModifKinds::Character),
@@ -1250,6 +1251,22 @@ const MODIF_TABLE: &[(&str, ModifKinds)] = &[
     ),
     (
         "monthly_popular_opinion_change_factor",
+        ModifKinds::Character.union(ModifKinds::Province).union(ModifKinds::County),
+    ),
+    (
+        "monthly_popular_opinion_change_when_above_baseline_add",
+        ModifKinds::Character.union(ModifKinds::Province).union(ModifKinds::County),
+    ),
+    (
+        "monthly_popular_opinion_change_when_above_baseline_mult",
+        ModifKinds::Character.union(ModifKinds::Province).union(ModifKinds::County),
+    ),
+    (
+        "monthly_popular_opinion_change_when_below_baseline_add",
+        ModifKinds::Character.union(ModifKinds::Province).union(ModifKinds::County),
+    ),
+    (
+        "monthly_popular_opinion_change_when_below_baseline_mult",
         ModifKinds::Character.union(ModifKinds::Province).union(ModifKinds::County),
     ),
     ("monthly_prestige", ModifKinds::Character),

@@ -1,6 +1,6 @@
 # CK3 1.21 port and workspace runner
 
-This branch starts from pharaox's `adapt/ck3-1.20.1.1` at `9f61d918`. The workspace uses the CK3 1.21.0 schemas and engine exports and runs the acceptance tests against 1.21.0.3. The port is partial.
+This branch starts from pharaox's `adapt/ck3-1.20.1.1` at `9f61d918`. The workspace validates against CK3 1.21.1 using its vanilla schemas and engine scripting exports. The port is partial.
 
 | Area | Checks |
 | --- | --- |
@@ -16,6 +16,14 @@ This branch starts from pharaox's `adapt/ck3-1.20.1.1` at `9f61d918`. The worksp
 | Optional variables | `optional-variable` traces reads through scripted effects, scripted triggers and script values. It points to the call that can reach an unguarded read and to the read itself. |
 | On-action conflicts | `on-action-conflict` warns when a named hook has competing `effect` or `trigger` blocks. Each warning labels the ignored block and the winning block at their source lines. |
 | Earlier cases | District construction scope and complete `trigger_else_if` chains. The inherited faith and rite loaders resolve PoD's hunter faiths. |
+
+### CK3 1.21.1
+
+The shared runner checks the six new effects, the district and treasury predicates, and the new trade links against the vanilla engine's `script_docs` export. `trade_market_owner` returns a character, `trade_market_capital` returns a barony title, and `county_trade_post_province` returns a province. Both toll checks accept an omitted `toll_level`.
+
+Geographical regions reference named county and province modifiers. Faith history maps a saint's burial province to a historical character ID. Decisions accept `cooldown_on_execute` and `add_decision_cooldown` resolves the target decision. The patch fixtures also cover government trade rules, the new modifier use areas, subject-contract notification keys, multiline breakdown localization and game concepts in rite descriptions.
+
+The game handles character-leave callback dispatch, founder conversion and initial saint charges at runtime. Tiger resolves the trade-league membership scripted effect and household district flags from the effective game and mod files.
 
 ## Build and run
 
@@ -56,7 +64,7 @@ py -3 workspace/run.py --game $game --mod '../POD Reference' --lookup POD_on_dea
 py -3 workspace/run.py --game $game --mod '../POD Reference' --lookup tremere_council_events
 ```
 
-`lookup.reachability.engine_paths` gives one shortest path per reachable engine hook, starting from the names marked `From Code: Yes` in the CK3 1.21.0 export. Each step identifies its registration or dispatch, file, line and load layer. Tiger follows `on_actions`, positive-weight `random_on_action` entries, `first_valid_on_action`, `fallback`, and explicit `trigger_event` calls from the effective script. Masked files and displaced effect blocks contribute no firing paths.
+`lookup.reachability.engine_paths` gives one shortest path per reachable engine hook, starting from the names marked `From Code: Yes` in the CK3 1.21.1 export. Each step identifies its registration or dispatch, file, line and load layer. Tiger follows `on_actions`, positive-weight `random_on_action` entries, `first_valid_on_action`, `fallback`, and explicit `trigger_event` calls from the effective script. Masked files and displaced effect blocks contribute no firing paths.
 
 `script_calls` shows each validated explicit dispatch that leads to the queried hook, including the enclosing caller where known. A status of `script caller` means an explicit call was found and the caller's own execution is unproven. `no known firing path` means Tiger could establish neither an engine route nor an external script dispatch. Dynamic names, unexpanded macros and other game-system callbacks can supply additional paths. Runtime trigger conditions and random selections determine whether a wired hook actually fires.
 
@@ -112,7 +120,7 @@ cargo test --locked -p tiger-lib
 
 The live acceptance command checks the exact five fixture diagnostics and their source lines, seven optional Silver Pack references with Camp Pressure and PoD alone, and zero warnings or errors with all three siblings. The fixture also exercises the valid district and trigger forms. The runner tests use a temporary game fixture to exercise baseline reuse, invalidation, and failure handling. These checks require no changes to the installed game, the reference snapshots, or the mods under test.
 
-To rerun one area, add `--pass districts`, `--pass trade`, `--pass maps`, `--pass gui`, `--pass flags`, `--pass succession`, `--pass maa`, `--pass modifier-value`, `--pass scope-lists`, `--pass scripted-gui`, or `--pass confederations` to `port_passes.py`. The fixtures use the public runner and PoD as a parent. Each expected error has a source marker, diagnostic key and message check. Any additional warning or error fails the pass.
+To rerun one area, add `--pass districts`, `--pass trade`, `--pass maps`, `--pass gui`, `--pass flags`, `--pass succession`, `--pass maa`, `--pass modifier-value`, `--pass scope-lists`, `--pass scripted-gui`, `--pass confederations`, or `--pass 1.21.1` to `port_passes.py`. The fixtures use the public runner and PoD as a parent. Each expected error has a source marker, diagnostic key and message check. Any additional warning or error fails the pass.
 
 The combat fixture checks flag values reached through a saved object, a chain of variables, a guarded read and an expanded macro. A direct `set_variable` copy preserves the flag, including `value = scope:candidate_slot.var:combat_team`. Saving a literal such as `flag:player` or a numeric script value also passes. The diagnostic requires local evidence from a write, a guard or a later flag comparison. Across opaque calls and uncertain branches, a conversion can remain undetected.
 

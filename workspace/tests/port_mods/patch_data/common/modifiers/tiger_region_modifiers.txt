@@ -1,0 +1,3 @@
+﻿tiger_patch_province = { prosperity_growth_factor_per_province_size_level = 0.1 }
+tiger_patch_county = { county_capital_province_size_baseline_add = 1 }
+tiger_patch_character = { prowess = 1 } # character modifier applied to provinces

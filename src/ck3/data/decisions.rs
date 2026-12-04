@@ -93,6 +93,7 @@ impl DbKind for Decision {
             err(ErrorKey::FieldMissing).msg(msg).info(info).loc(key).push();
         }
         vd.field_validated_block_sc("cooldown", &mut sc, validate_duration);
+        vd.field_bool("cooldown_on_execute");
 
         vd.field_item("confirm_click_sound", Item::Sound);
 

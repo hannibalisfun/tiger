@@ -1,0 +1,9 @@
+﻿old_bon = {
+	1100.1.1 = {
+		saints = {
+			4125 = easteregg_stella_carrick
+			999999 = easteregg_hugo_cortell # missing burial province
+			4126 = tiger_patch_missing_saint
+		}
+	}
+}

@@ -51,6 +51,18 @@ impl DbKind for Region {
 
         vd.field_bool("generate_modifiers");
         vd.field_bool("graphical");
+        for field in ["province_modifier", "county_modifier"] {
+            if let Some(modifier) = vd.field_value(field) {
+                data.verify_exists(Item::Modifier, modifier);
+                data.database.validate_property_use(
+                    Item::Modifier,
+                    modifier,
+                    data,
+                    modifier,
+                    field,
+                );
+            }
+        }
         vd.field_validated_block("color", validate_color);
         vd.advice_field("should_remember_counties_order", "removed in 1.20");
         vd.field_validated_list("counties", |token, data| {

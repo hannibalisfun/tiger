@@ -1,0 +1,8 @@
+﻿tiger_opinion_patch_building = {
+	character_modifier = { monthly_popular_opinion_change_when_above_baseline_add = 1 }
+	province_modifier = { monthly_popular_opinion_change_when_above_baseline_mult = 0.1 }
+	county_modifier = {
+		monthly_popular_opinion_change_when_below_baseline_add = 1
+		monthly_popular_opinion_change_when_below_baseline_mult = 0.1
+	}
+}

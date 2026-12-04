@@ -1,0 +1,4 @@
+﻿l_english:
+ tiger_patch_obligation: "Test obligation"
+ tiger_patch_invalid_obligation: "Invalid test obligation"
+ tiger_patch_multiline_breakdown: "First line\nSecond line"

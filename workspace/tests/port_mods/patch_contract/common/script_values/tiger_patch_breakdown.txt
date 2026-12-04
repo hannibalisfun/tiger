@@ -1,0 +1,7 @@
+﻿tiger_patch_value = {
+	value = 2
+	add = {
+		value = 3
+		desc = tiger_patch_multiline_breakdown
+	}
+}

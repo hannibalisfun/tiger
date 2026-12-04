@@ -1,0 +1,7 @@
+[
+  {"path":"map_data/geographical_regions/tiger_region_modifiers.txt","marker":"tiger_patch_missing_county","key":"missing-item","contains":"tiger_patch_missing_county"},
+  {"path":"map_data/geographical_regions/tiger_region_modifiers.txt","marker":"obsolete inline block","key":"structure","contains":"expected value, found block"},
+  {"path":"common/modifiers/tiger_region_modifiers.txt","marker":"character modifier applied to provinces","key":"modifiers","contains":"expected province"},
+  {"path":"history/faiths/tiger_patch_saints.txt","marker":"missing burial province","key":"missing-item","contains":"province 999999"},
+  {"path":"history/faiths/tiger_patch_saints.txt","marker":"tiger_patch_missing_saint","key":"missing-item","contains":"tiger_patch_missing_saint"}
+]

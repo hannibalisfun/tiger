@@ -1,0 +1,4 @@
+﻿tiger_patch_regional_modifiers = {
+	capital_county = { has_county_modifier = tiger_patch_county }
+	capital_province = { has_province_modifier = tiger_patch_province }
+}

@@ -1,0 +1,8 @@
+﻿tiger_patch_obligation = {
+	level_increased_message = msg_artifact_claim_gained
+	level_decreased_message = msg_custom_player_message
+}
+
+tiger_patch_invalid_obligation = {
+	level_decreased_message = tiger_patch_unknown_message # missing message
+}

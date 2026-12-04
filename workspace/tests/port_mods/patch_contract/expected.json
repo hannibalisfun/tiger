@@ -1,0 +1,3 @@
+[
+  {"path":"common/subject_contracts/contracts/tiger_patch_contract.txt","marker":"missing message","key":"missing-item","severity":"error","contains":"tiger_patch_unknown_message"}
+]

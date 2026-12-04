@@ -1,0 +1,10 @@
+[
+  {"path":"common/on_action/tiger_trade_patch.txt","marker":"character trigger on trade post province","key":"scopes","contains":"province"},
+  {"path":"common/trade_tasks/tiger_trade_patch.txt","marker":"opinion on a route","key":"modifiers","contains":"expected trade route"},
+  {"path":"common/on_action/tiger_trade_patch.txt","marker":"title trigger on owner","key":"scopes","contains":"character"},
+  {"path":"common/on_action/tiger_trade_patch.txt","marker":"character trigger on capital","key":"scopes","contains":"landed title"},
+  {"path":"common/on_action/tiger_trade_patch.txt","marker":"missing payer","key":"field-missing","contains":"required field `target` missing"},
+  {"path":"common/on_action/tiger_trade_patch.txt","marker":"tiger_absent_toll_level","key":"missing-item","contains":"tiger_absent_toll_level"},
+  {"path":"common/governments/tiger_trade_patch.txt","marker":"invalid rule value","key":"validation","contains":"expected yes or no"},
+  {"path":"common/trade_tasks/tiger_trade_patch.txt","marker":"domicile cost on a route","key":"modifiers","contains":"expected trade route"}
+]

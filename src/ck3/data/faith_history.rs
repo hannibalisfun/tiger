@@ -38,6 +38,13 @@ fn validate_history(_date: Date, _key: &Token, block: &Block, data: &Everything)
     vd.field_bool("created");
     vd.field_item("main_rite", Item::RiteType);
     vd.field_item("religious_head", Item::Title);
+    vd.field_validated_block("saints", |block, data| {
+        let mut vd = Validator::new(block, data);
+        vd.unknown_value_fields(|province, character| {
+            data.verify_exists(Item::Province, province);
+            data.verify_exists(Item::Character, character);
+        });
+    });
 
     vd.field_list_items("known", Item::Tenet);
     vd.field_list_items("permitted", Item::Tenet);
