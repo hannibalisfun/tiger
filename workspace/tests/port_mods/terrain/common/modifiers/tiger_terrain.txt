@@ -1,0 +1,18 @@
+﻿tiger_marsh_conditions = {
+	tiger_marsh_holding_control = 1
+	tiger_marsh_holding_monthly_popular_opinion_change = 1
+	tiger_marsh_holding_monthly_popular_opinion_change_factor = 0.1
+	tiger_marsh_holding_prosperity_growth = 1
+	tiger_marsh_holding_prosperity_growth_factor = 0.1
+	tiger_marsh_holding_advantage = 1 # character only
+	tiger_estuary_prosperity_growth = 1
+	the_great_steppe_supply_limit_add = 100
+	the_great_steppe_supply_limit_mult = 0.1
+}
+
+tiger_marsh_invalid_formats = {
+	tiger_marsh_holding_development_growth = 1
+	tiger_marsh_holding_development_growth_factor = 0.1
+	tiger_inlet_prosperity_growth = 1 # region has generation disabled
+	tiger_marsh_holding_district_prestige_cost = 0.1 # missing format
+}

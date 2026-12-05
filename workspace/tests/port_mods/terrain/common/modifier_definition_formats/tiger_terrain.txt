@@ -1,0 +1,36 @@
+﻿tiger_marsh_holding_advantage = { hidden = yes }
+tiger_marsh_holding_attrition_mult = { hidden = yes }
+tiger_marsh_holding_barter_goods_mult = { hidden = yes }
+tiger_marsh_holding_cancel_negative_supply = { hidden = yes }
+tiger_marsh_holding_construction_gold_cost = { hidden = yes }
+tiger_marsh_holding_construction_piety_cost = { hidden = yes }
+tiger_marsh_holding_construction_prestige_cost = { hidden = yes }
+tiger_marsh_holding_control = { hidden = yes }
+tiger_marsh_holding_district_gold_cost = { hidden = yes }
+tiger_marsh_holding_district_piety_cost = { hidden = yes }
+tiger_marsh_holding_fertility_decline_add = { hidden = yes }
+tiger_marsh_holding_fertility_decline_mult = { hidden = yes }
+tiger_marsh_holding_fertility_growth_add = { hidden = yes }
+tiger_marsh_holding_fertility_growth_mult = { hidden = yes }
+tiger_marsh_holding_holding_construction_gold_cost = { hidden = yes }
+tiger_marsh_holding_holding_construction_piety_cost = { hidden = yes }
+tiger_marsh_holding_holding_construction_prestige_cost = { hidden = yes }
+tiger_marsh_holding_levy_size = { hidden = yes }
+tiger_marsh_holding_max_combat_roll = { hidden = yes }
+tiger_marsh_holding_min_combat_roll = { hidden = yes }
+tiger_marsh_holding_monthly_popular_opinion_change = { hidden = yes }
+tiger_marsh_holding_monthly_popular_opinion_change_factor = { hidden = yes }
+tiger_marsh_holding_popular_opinion_add = { hidden = yes }
+tiger_marsh_holding_prosperity_growth = { hidden = yes }
+tiger_marsh_holding_prosperity_growth_factor = { hidden = yes }
+tiger_marsh_holding_province_size_baseline_add = { hidden = yes }
+tiger_marsh_holding_provisions_use_mult = { hidden = yes }
+tiger_marsh_holding_supply_limit = { hidden = yes }
+tiger_marsh_holding_supply_limit_mult = { hidden = yes }
+tiger_marsh_holding_tax_mult = { hidden = yes }
+tiger_marsh_holding_travel_danger = { hidden = yes }
+
+# The region generates the same two prosperity modifiers as a terrain.
+tiger_estuary_prosperity_growth = { hidden = yes }
+tiger_estuary_prosperity_growth_factor = { hidden = yes }
+tiger_inlet_prosperity_growth = { hidden = yes }

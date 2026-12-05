@@ -1,0 +1,10 @@
+﻿tiger_estuary = {
+	provinces = { 4125 }
+	generate_prosperity_modifiers = yes
+	province_modifier = tiger_marsh_conditions
+}
+
+tiger_inlet = {
+	provinces = { 4125 }
+	generate_prosperity_modifiers = no
+}

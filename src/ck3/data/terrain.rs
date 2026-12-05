@@ -1,5 +1,6 @@
 use crate::block::Block;
 use crate::ck3::modif::ModifKinds;
+use crate::ck3::tables::modifs::TERRAIN_MODIFIERS;
 use crate::context::ScopeContext;
 use crate::db::{Db, DbKind};
 use crate::everything::Everything;
@@ -30,42 +31,10 @@ impl DbKind for Terrain {
         let mut sc = ScopeContext::new(Scopes::None, key);
 
         if !key.is("sea") && !key.is("coastal_sea") {
-            let modif = format!("{key}_advantage");
-            data.verify_exists_implied(Item::ModifierFormat, &modif, key);
-            let modif = format!("{key}_construction_gold_cost");
-            data.verify_exists_implied(Item::ModifierFormat, &modif, key);
-            let modif = format!("{key}_construction_piety_cost");
-            data.verify_exists_implied(Item::ModifierFormat, &modif, key);
-            let modif = format!("{key}_construction_prestige_cost");
-            data.verify_exists_implied(Item::ModifierFormat, &modif, key);
-            let modif = format!("{key}_holding_construction_gold_cost");
-            data.verify_exists_implied(Item::ModifierFormat, &modif, key);
-            let modif = format!("{key}_holding_construction_piety_cost");
-            data.verify_exists_implied(Item::ModifierFormat, &modif, key);
-            let modif = format!("{key}_holding_construction_prestige_cost");
-            data.verify_exists_implied(Item::ModifierFormat, &modif, key);
-            let modif = format!("{key}_development_growth");
-            data.verify_exists_implied(Item::ModifierFormat, &modif, key);
-            let modif = format!("{key}_development_growth_factor");
-            data.verify_exists_implied(Item::ModifierFormat, &modif, key);
-            let modif = format!("{key}_supply_limit");
-            data.verify_exists_implied(Item::ModifierFormat, &modif, key);
-            let modif = format!("{key}_supply_limit_mult");
-            data.verify_exists_implied(Item::ModifierFormat, &modif, key);
-            let modif = format!("{key}_min_combat_roll");
-            data.verify_exists_implied(Item::ModifierFormat, &modif, key);
-            let modif = format!("{key}_max_combat_roll");
-            data.verify_exists_implied(Item::ModifierFormat, &modif, key);
-            let modif = format!("{key}_levy_size");
-            data.verify_exists_implied(Item::ModifierFormat, &modif, key);
-            let modif = format!("{key}_travel_danger");
-            data.verify_exists_implied(Item::ModifierFormat, &modif, key);
-            let modif = format!("{key}_attrition_mult");
-            data.verify_exists_implied(Item::ModifierFormat, &modif, key);
-            let modif = format!("{key}_tax_mult");
-            data.verify_exists_implied(Item::ModifierFormat, &modif, key);
-            let modif = format!("{key}_cancel_negative_supply");
-            data.verify_exists_implied(Item::ModifierFormat, &modif, key);
+            for &(suffix, _) in TERRAIN_MODIFIERS {
+                let modif = format!("{key}{suffix}");
+                data.verify_exists_implied(Item::ModifierFormat, &modif, key);
+            }
         }
 
         vd.req_field("color");

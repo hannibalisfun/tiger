@@ -10,7 +10,7 @@ use crate::validator::Validator;
 
 #[derive(Clone, Debug)]
 pub struct Region {
-    generates_modifiers: bool,
+    generates_prosperity_modifiers: bool,
 }
 
 inventory::submit! {
@@ -19,9 +19,10 @@ inventory::submit! {
 
 impl Region {
     pub fn add(db: &mut Db, key: Token, block: Block) {
-        let generates_modifiers = block.get_field_bool("generate_modifiers").unwrap_or(false);
-        let region = Self { generates_modifiers };
-        db.add(Item::Region, key, block, Box::new(region));
+        let generates_prosperity_modifiers = block
+            .get_field_value("generate_prosperity_modifiers")
+            .is_some_and(|v| v.as_str().eq_ignore_ascii_case("yes"));
+        db.add(Item::Region, key, block, Box::new(Self { generates_prosperity_modifiers }));
     }
 }
 
@@ -33,7 +34,7 @@ impl DbKind for Region {
         property: &str,
         _data: &Everything,
     ) -> bool {
-        if property == "generates_modifiers" { self.generates_modifiers } else { false }
+        property == "generate_prosperity_modifiers" && self.generates_prosperity_modifiers
     }
 
     fn validate(&self, key: &Token, block: &Block, data: &Everything) {
@@ -42,14 +43,14 @@ impl DbKind for Region {
         // Probably when it's tooltipped for geographical_region or when the gui code does GetName
         data.mark_used(Item::Localization, key.as_str());
 
-        if block.field_value_is("generate_modifiers", "yes") {
-            let modif = format!("{key}_development_growth");
-            data.verify_exists_implied(Item::ModifierFormat, &modif, key);
-            let modif = format!("{key}_development_growth_factor");
-            data.verify_exists_implied(Item::ModifierFormat, &modif, key);
+        vd.field_bool("generate_prosperity_modifiers");
+        if self.generates_prosperity_modifiers {
+            for suffix in ["_prosperity_growth", "_prosperity_growth_factor"] {
+                let modif = format!("{key}{suffix}");
+                data.verify_exists_implied(Item::ModifierFormat, &modif, key);
+            }
         }
 
-        vd.field_bool("generate_modifiers");
         vd.field_bool("graphical");
         for field in ["province_modifier", "county_modifier"] {
             if let Some(modifier) = vd.field_value(field) {

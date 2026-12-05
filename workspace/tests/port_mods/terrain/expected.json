@@ -1,0 +1,8 @@
+[
+  {"path":"common/terrain_types/tiger_terrain.txt","marker":"tiger_marsh_holding =","key":"missing-item","severity":"warning","contains":"modifier format tiger_marsh_holding_district_prestige_cost"},
+  {"path":"common/modifiers/tiger_terrain.txt","marker":"tiger_marsh_holding_development_growth =","key":"unknown-field","severity":"error","contains":"tiger_marsh_holding_development_growth`"},
+  {"path":"common/modifiers/tiger_terrain.txt","marker":"tiger_marsh_holding_development_growth_factor =","key":"unknown-field","severity":"error","contains":"tiger_marsh_holding_development_growth_factor`"},
+  {"path":"common/modifiers/tiger_terrain.txt","marker":"region has generation disabled","key":"missing-item","severity":"error","contains":"region tiger_inlet does not have `generate_prosperity_modifiers = yes`"},
+  {"path":"common/modifiers/tiger_terrain.txt","marker":"missing format","key":"missing-item","severity":"warning","contains":"modifier format tiger_marsh_holding_district_prestige_cost"},
+  {"path":"common/modifiers/tiger_terrain.txt","marker":"character only","key":"modifiers","severity":"error","contains":"character but expected province"}
+]
