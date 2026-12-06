@@ -1,0 +1,3 @@
+[
+  {"path": "common/modifiers/tiger_modifier_scale.txt", "marker": "sometimes", "key": "validation", "severity": "error", "contains": "expected yes or no"}
+]

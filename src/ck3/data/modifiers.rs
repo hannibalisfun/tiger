@@ -59,10 +59,11 @@ impl DbKind for Modifier {
             BV::Value(_) => validate_script_value(bv, data, sc),
             BV::Block(block) => {
                 let mut vd = Validator::new(block, data);
-                vd.req_field("value");
+                // Vanilla trade-good price modifiers specify only display settings.
                 vd.field_script_value("value", sc);
                 vd.field_item("desc", Item::Localization);
                 vd.field_choice("display_mode", &["default", "scaled", "unscaled"]);
+                vd.field_bool("show_base_value");
             }
         });
         vd.no_warn_remaining();

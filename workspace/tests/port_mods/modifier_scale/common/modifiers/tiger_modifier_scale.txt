@@ -1,0 +1,14 @@
+﻿tiger_scale_display = {
+	prowess = 1
+	scale = { display_mode = scaled show_base_value = no }
+}
+
+tiger_scale_value = {
+	prowess = 1
+	scale = { value = 2 show_base_value = yes }
+}
+
+tiger_scale_invalid = {
+	prowess = 1
+	scale = { value = 2 show_base_value = sometimes }
+}

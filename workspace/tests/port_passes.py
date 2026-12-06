@@ -21,6 +21,7 @@ PASSES = {
     "scripted-gui": ("scripted_gui_roots",),
     "confederations": ("confederations",),
     "terrain": ("terrain",),
+    "modifier-scale": ("modifier_scale",),
     "1.21.1": ("patch_trade", "patch_effects", "patch_data", "patch_contract"),
 }
 

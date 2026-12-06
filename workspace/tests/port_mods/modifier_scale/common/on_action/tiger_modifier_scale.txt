@@ -1,0 +1,9 @@
+﻿on_death = { on_actions = { tiger_modifier_scale_test } }
+
+tiger_modifier_scale_test = {
+	effect = {
+		add_character_modifier = tiger_scale_display
+		add_character_modifier = tiger_scale_value
+		add_character_modifier = tiger_scale_invalid
+	}
+}
