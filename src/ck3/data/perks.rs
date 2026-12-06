@@ -20,6 +20,12 @@ inventory::submit! {
 }
 
 impl Perk {
+    pub(crate) fn tree_is_hidden(block: &Block, data: &Everything) -> bool {
+        block.get_field_value("lifestyle").is_some_and(|lifestyle| {
+            data.item_has_property(Item::Lifestyle, lifestyle.as_str(), "always_hidden")
+        })
+    }
+
     pub fn add(db: &mut Db, key: Token, block: Block) {
         db.add(Item::Perk, key, block, Box::new(Self {}));
     }
@@ -43,7 +49,11 @@ impl DbKind for Perk {
 
         if let Some(token) = vd.field_value("tree") {
             let loca = format!("{token}_name");
-            data.verify_exists_implied(Item::Localization, &loca, token);
+            if Self::tree_is_hidden(block, data) {
+                data.mark_used(Item::Localization, &loca);
+            } else {
+                data.verify_exists_implied(Item::Localization, &loca, token);
+            }
             data.verify_icon("NGameIcons|LIFESTYPE_TREE_BACKGROUND_PATH", token, ".dds");
         }
         vd.field_validated_block("position", |block, data| {

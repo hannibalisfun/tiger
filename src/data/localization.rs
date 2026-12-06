@@ -758,8 +758,17 @@ impl Localization {
 
     #[cfg(feature = "ck3")]
     pub fn check_pod_loca(&self, data: &Everything) {
+        // A shared tree needs a GUI name if any of its perks belongs to a visible lifestyle.
+        let mut trees: Vec<_> = data
+            .database
+            .iter_key_block(Item::Perk)
+            .filter(|(_, perk)| !crate::ck3::data::perks::Perk::tree_is_hidden(perk, data))
+            .filter_map(|(_, perk)| perk.get_field_value("tree"))
+            .collect();
+        trees.sort_unstable_by_key(|tree| (tree.as_str(), tree.loc));
+        trees.dedup_by_key(|tree| tree.as_str());
         for lang in self.iter_lang() {
-            for key in data.database.iter_keys(Item::PerkTree) {
+            for &key in &trees {
                 let loca = format!("{key}_name");
                 if let Some(entry) = self.locas[lang].get(loca.as_str())
                     && let LocaValue::Text(token) = &entry.value

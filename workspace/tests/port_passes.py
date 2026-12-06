@@ -22,6 +22,7 @@ PASSES = {
     "confederations": ("confederations",),
     "terrain": ("terrain",),
     "modifier-scale": ("modifier_scale",),
+    "perk-tree": ("perk_tree",),
     "1.21.1": ("patch_trade", "patch_effects", "patch_data", "patch_contract"),
 }
 

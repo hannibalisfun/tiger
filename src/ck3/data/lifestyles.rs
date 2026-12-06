@@ -23,6 +23,19 @@ impl Lifestyle {
 }
 
 impl DbKind for Lifestyle {
+    fn has_property(
+        &self,
+        _key: &Token,
+        block: &Block,
+        property: &str,
+        _data: &Everything,
+    ) -> bool {
+        property == "always_hidden"
+            && block.get_field_block("is_valid").is_some_and(|trigger| {
+                trigger.iter_assignments().any(|(key, value)| key.is("always") && value.is("no"))
+            })
+    }
+
     fn validate(&self, key: &Token, block: &Block, data: &Everything) {
         let loca = format!("{key}_name");
         data.verify_exists_implied(Item::Localization, &loca, key);

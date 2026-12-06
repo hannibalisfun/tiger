@@ -1,0 +1,9 @@
+[
+  {"path": "common/lifestyle_perks/tiger_perk_tree.txt", "marker": "# hidden tree", "key": "missing-file", "severity": "warning", "contains": "tiger_shared_tree.dds"},
+  {"path": "common/lifestyle_perks/tiger_perk_tree.txt", "marker": "# conditional tree", "key": "missing-file", "severity": "warning", "contains": "tiger_shared_tree.dds"},
+  {"path": "common/lifestyle_perks/tiger_perk_tree.txt", "marker": "# conditional tree", "key": "missing-localization", "contains": "tiger_shared_tree_name"},
+  {"path": "common/lifestyle_perks/tiger_perk_tree.txt", "marker": "# visible tree", "key": "missing-file", "severity": "warning", "contains": "tiger_shared_tree.dds"},
+  {"path": "common/lifestyle_perks/tiger_perk_tree.txt", "marker": "# visible tree", "key": "missing-localization", "contains": "tiger_shared_tree_name"},
+  {"path": "common/lifestyle_perks/tiger_perk_tree.txt", "marker": "# conditional tree", "key": "princes-of-darkness", "severity": "error", "contains": "tiger_shared_tree_visible"},
+  {"path": "common/lifestyle_perks/tiger_perk_tree.txt", "marker": "# hidden-only tree", "key": "missing-file", "severity": "warning", "contains": "tiger_hidden_tree.dds"}
+]

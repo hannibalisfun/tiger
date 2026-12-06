@@ -1,0 +1,27 @@
+﻿tiger_hidden_perk = {
+	name = tiger_perk_fixture_name
+	icon = node_learning
+	lifestyle = fleshcrafting_lifestyle
+	tree = tiger_shared_tree # hidden tree
+}
+
+tiger_conditional_perk = {
+	name = tiger_perk_fixture_name
+	icon = node_learning
+	lifestyle = animal_lifestyle
+	tree = tiger_shared_tree # conditional tree
+}
+
+tiger_visible_perk = {
+	name = tiger_perk_fixture_name
+	icon = node_learning
+	lifestyle = diplomacy_lifestyle
+	tree = tiger_shared_tree # visible tree
+}
+
+tiger_exclusively_hidden_perk = {
+	name = tiger_perk_fixture_name
+	icon = node_learning
+	lifestyle = fleshcrafting_lifestyle
+	tree = tiger_hidden_tree # hidden-only tree
+}
