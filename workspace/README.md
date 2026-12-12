@@ -11,6 +11,7 @@ This branch starts from pharaox's `adapt/ck3-1.20.1.1` at `9f61d918`. The worksp
 | Variable maps | Scoped, global, and local storage, key and value lookups, iterators, duration, and quoted macro arguments. Local maps track writes and clears in the call context. Persistent maps combine known write types and leave dynamic writes unconstrained. |
 | GUI data types | The five 1.21 engine exports supply types, functions, promotes and argument counts. Literal database getters resolve through the load order. Known province and character arguments on building and district methods are type-checked. |
 | Flag conversion | `flag-conversion` reports a flag-valued variable copied through `save_scope_value_as`. It points to the copy and the source of the type evidence or a later flag comparison on the saved result. |
+| Persistent variable types | Tiger checks `var:` and `global_var:` reads after collecting writes, including expanded macros and variable copies. Incompatible writes produce one `scopes` warning with both locations. A bare setter writes boolean `yes`. A direct `always = no` in an effect's limit excludes writes in that branch from type inference. |
 | Character modifier reads | A `scopes` finding points to the `modifier_value` read in a named script value and lists the incompatible call paths. Numeric effect arguments use the effect's receiver type, including when a variable supplies the object. A proven mismatch with an effect or engine-supplied scope is an error. A mismatch inferred from script is a warning. |
 | Scripted GUI roots | CK3 definitions can omit `scope`. Tiger checks the root supplied by resolvable GUI calls such as `GuiScope.SetRoot(GetPlayer.MakeScope)`, including calls expanded from data-binding macros. |
 | Title-based confederations | Checks member and leader titles, war-joining triggers, per-title cohesion values and the six character modifier recipients at each cohesion level. GUI bindings distinguish a confederation from its type and check title arguments. |
@@ -112,6 +113,7 @@ py -3 -B workspace/tests/crafting_scope.py --game $game --tiger target/release/c
 py -3 -B workspace/tests/on_action_conflicts.py --workspace .. --game $game --tiger target/release/ck3-tiger.exe
 py -3 -B workspace/tests/optional_variables.py --workspace .. --game $game --tiger target/release/ck3-tiger.exe
 py -3 -B workspace/tests/test_optional_variables.py
+py -3 -B workspace/tests/test_variable_types.py
 py -3 -B workspace/tests/test_runner.py
 py -3 -B workspace/tests/test_lookup.py
 py -3 -B workspace/tests/test_impact.py

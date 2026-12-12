@@ -124,9 +124,9 @@ pub fn validate_change_variable(
         if key.as_str().contains("_local_") {
             sc.expect_local(name, Scopes::Value, data);
         } else if key.as_str().contains("_global_") {
-            data.global_scopes.expect(name.as_str(), name, Scopes::Value);
+            data.global_scopes.write(name, Scopes::Value, sc, data);
         } else {
-            data.variable_scopes.expect(name.as_str(), name, Scopes::Value);
+            data.variable_scopes.write(name, Scopes::Value, sc, data);
         }
     }
     vd.field_script_value("add", sc);
@@ -154,9 +154,9 @@ pub fn validate_clamp_variable(
         if key.as_str().contains("_local_") {
             sc.expect_local(name, Scopes::Value, data);
         } else if key.as_str().contains("_global_") {
-            data.global_scopes.expect(name.as_str(), name, Scopes::Value);
+            data.global_scopes.write(name, Scopes::Value, sc, data);
         } else {
-            data.variable_scopes.expect(name.as_str(), name, Scopes::Value);
+            data.variable_scopes.write(name, Scopes::Value, sc, data);
         }
     }
     vd.field_script_value("min", sc);
@@ -230,9 +230,9 @@ pub fn validate_round_variable(
         if key.as_str().contains("_local_") {
             sc.expect_local(name, Scopes::Value, data);
         } else if key.as_str().contains("_global_") {
-            data.global_scopes.expect(name.as_str(), name, Scopes::Value);
+            data.global_scopes.write(name, Scopes::Value, sc, data);
         } else {
-            data.variable_scopes.expect(name.as_str(), name, Scopes::Value);
+            data.variable_scopes.write(name, Scopes::Value, sc, data);
         }
     }
     vd.field_script_value("nearest", sc);
@@ -286,9 +286,9 @@ pub fn validate_set_variable(
             if key.as_str().contains("_local_") {
                 sc.set_local_variable(token, Scopes::Bool);
             } else if key.as_str().contains("_global_") {
-                data.global_scopes.expect(token.as_str(), token, Scopes::Bool);
+                data.global_scopes.write(token, Scopes::Bool, sc, data);
             } else {
-                data.variable_scopes.expect(token.as_str(), token, Scopes::Bool);
+                data.variable_scopes.write(token, Scopes::Bool, sc, data);
             }
         }
         BV::Block(block) => {
@@ -303,14 +303,20 @@ pub fn validate_set_variable(
                             let target_scopes = sc.local_variable_scopes(name.as_str(), data);
                             let outscopes = validate_target_ok_this(token, data, sc, target_scopes);
                             sc.set_local_variable(name, outscopes);
-                        } else if key.as_str().contains("_global_") {
-                            let target_scopes = data.global_scopes.scopes(name.as_str());
-                            let outscopes = validate_target_ok_this(token, data, sc, target_scopes);
-                            data.global_scopes.expect(name.as_str(), name, outscopes);
                         } else {
-                            let target_scopes = data.variable_scopes.scopes(name.as_str());
-                            let outscopes = validate_target_ok_this(token, data, sc, target_scopes);
-                            data.variable_scopes.expect(name.as_str(), name, outscopes);
+                            let registry = if key.as_str().contains("_global_") {
+                                &data.global_scopes
+                            } else {
+                                &data.variable_scopes
+                            };
+                            let target = if Game::is_ck3() {
+                                Scopes::all()
+                            } else {
+                                registry.scopes(name.as_str())
+                            };
+                            let binding =
+                                crate::trigger::validate_target_binding(token, data, sc, target);
+                            registry.write_target(name, binding, sc, data);
                         }
                     }
                 }
@@ -322,9 +328,9 @@ pub fn validate_set_variable(
                             if key.as_str().contains("_local_") {
                                 sc.set_local_variable(name, Scopes::Value);
                             } else if key.as_str().contains("_global_") {
-                                data.global_scopes.expect(name.as_str(), name, Scopes::Value);
+                                data.global_scopes.write(name, Scopes::Value, sc, data);
                             } else {
-                                data.variable_scopes.expect(name.as_str(), name, Scopes::Value);
+                                data.variable_scopes.write(name, Scopes::Value, sc, data);
                             }
                         }
                     }

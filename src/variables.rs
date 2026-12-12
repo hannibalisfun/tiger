@@ -9,6 +9,8 @@ use crate::token::Token;
 #[derive(Debug)]
 pub struct Variables {
     #[cfg(feature = "ck3")]
+    pub(crate) types: crate::ck3::variable_types::PersistentTypes,
+    #[cfg(feature = "ck3")]
     pub(crate) optional: crate::ck3::optional_variables::OptionalVariables,
     #[cfg(feature = "ck3")]
     pub(crate) maps: crate::ck3::variable_maps::PersistentMaps,
@@ -29,6 +31,8 @@ pub struct Variables {
 impl Variables {
     pub fn new() -> Self {
         Self {
+            #[cfg(feature = "ck3")]
+            types: Default::default(),
             #[cfg(feature = "ck3")]
             optional: Default::default(),
             #[cfg(feature = "ck3")]

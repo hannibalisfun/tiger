@@ -21,6 +21,8 @@ const MAX_SCOPE_NAME_LIST: usize = 6;
 #[derive(Clone, Debug)]
 pub struct ScopeContext {
     #[cfg(feature = "ck3")]
+    pub(crate) unreachable_effect: bool,
+    #[cfg(feature = "ck3")]
     pub(crate) modifier_reads: modifier_reads::ReadContext,
     #[cfg(feature = "ck3")]
     pub(crate) optional: crate::ck3::optional_variables::Flow,
@@ -255,6 +257,8 @@ impl ScopeContext {
         let token = token.into();
         ScopeContext {
             #[cfg(feature = "ck3")]
+            unreachable_effect: false,
+            #[cfg(feature = "ck3")]
             modifier_reads: Default::default(),
             #[cfg(feature = "ck3")]
             optional: Default::default(),
@@ -288,6 +292,8 @@ impl ScopeContext {
     pub fn new_unrooted<T: Into<Token>>(this: Scopes, token: T) -> Self {
         let token = token.into();
         ScopeContext {
+            #[cfg(feature = "ck3")]
+            unreachable_effect: false,
             #[cfg(feature = "ck3")]
             modifier_reads: Default::default(),
             #[cfg(feature = "ck3")]
@@ -1234,6 +1240,19 @@ impl ScopeContext {
         }
     }
 
+    #[cfg(feature = "ck3")]
+    pub(crate) fn persistent_variable(&self) -> Option<crate::ck3::variable_types::Variable> {
+        let mut entry = self.resolve_backrefs(THIS);
+        while let ScopeEntry::Named(idx) = entry {
+            entry = &self.named[*idx];
+        }
+        match entry {
+            ScopeEntry::Var(name, _) => Some(("var:", name)),
+            ScopeEntry::GlobalVar(name, _) => Some(("global_var:", name)),
+            _ => None,
+        }
+    }
+
     /// Return the possible scope types for the current scope layer, together with the reason why
     /// we think that.
     pub fn scopes_reason(&self, data: &Everything) -> (Scopes, &Reason) {
@@ -1308,7 +1327,7 @@ impl ScopeContext {
             }
             #[cfg(feature = "jomini")]
             ScopeEntry::GlobalVar(name, reason) => {
-                data.global_scopes.expect(name, reason.token(), scopes);
+                data.global_scopes.read(name, reason.token(), scopes, data);
             }
             #[cfg(feature = "jomini")]
             ScopeEntry::GlobalList(name, reason) => {
@@ -1316,7 +1335,7 @@ impl ScopeContext {
             }
             #[cfg(feature = "jomini")]
             ScopeEntry::Var(name, reason) => {
-                data.variable_scopes.expect(name, reason.token(), scopes);
+                data.variable_scopes.read(name, reason.token(), scopes, data);
             }
             #[cfg(feature = "jomini")]
             ScopeEntry::VarList(name, reason) => {
@@ -1360,7 +1379,7 @@ impl ScopeContext {
             }
             #[cfg(feature = "jomini")]
             ScopeEntry::GlobalVar(name, reason) => {
-                data.global_scopes.expect(name, reason.token(), scopes);
+                data.global_scopes.read(name, reason.token(), scopes, data);
             }
             #[cfg(feature = "jomini")]
             ScopeEntry::GlobalList(name, reason) => {
@@ -1368,7 +1387,7 @@ impl ScopeContext {
             }
             #[cfg(feature = "jomini")]
             ScopeEntry::Var(name, reason) => {
-                data.variable_scopes.expect(name, reason.token(), scopes);
+                data.variable_scopes.read(name, reason.token(), scopes, data);
             }
             #[cfg(feature = "jomini")]
             ScopeEntry::VarList(name, reason) => {

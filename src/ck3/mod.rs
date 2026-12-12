@@ -10,3 +10,4 @@ pub mod scopes;
 pub mod tables;
 pub mod validate;
 pub(crate) mod variable_maps;
+pub(crate) mod variable_types;

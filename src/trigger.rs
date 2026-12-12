@@ -615,6 +615,25 @@ pub fn validate_trigger_key_bv(
     side_effects
 }
 
+fn validate_comparison(value: &Token, data: &Everything, sc: &mut ScopeContext) {
+    let expected = sc.scopes(data);
+    #[cfg(feature = "ck3")]
+    let variable = sc.persistent_variable();
+    sc.close();
+    let actual = validate_target_binding(value, data, sc, expected);
+    #[cfg(feature = "ck3")]
+    if Game::is_ck3()
+        && expected == Scopes::all()
+        && let Some(variable) = variable
+    {
+        if let Some(rhs) = actual.variable {
+            data.variables.types.compare(variable, rhs, value);
+        } else {
+            data.variables.types.read(variable, value, actual.scopes);
+        }
+    }
+}
+
 #[allow(clippy::too_many_arguments)] // nothing can be cut
 pub fn validate_trigger_rhs(
     key: &Token,
@@ -633,14 +652,16 @@ pub fn validate_trigger_rhs(
         // right-hand side. Check for target first; a target can be a script value so that
         // encompasses both if the `bv` is not a block.
         if matches!(cmp, Comparator::NotEquals | Comparator::Equals(Double))
-            && bv.get_value().is_some()
+            && let Some(token) = bv.get_value()
         {
-            let scopes = sc.scopes(data);
-            sc.close();
-            if let Some(token) = bv.expect_value() {
-                validate_target_ok_this(token, data, sc, scopes);
-            }
+            validate_comparison(token, data, sc);
         } else if sc.can_be(Scopes::Value, data) {
+            #[cfg(feature = "ck3")]
+            if Game::is_ck3()
+                && let Some(variable) = sc.persistent_variable()
+            {
+                data.variables.types.read(variable, key, Scopes::Value);
+            }
             sc.close();
             // TODO: check side_effects
             #[cfg(feature = "jomini")]
@@ -655,9 +676,7 @@ pub fn validate_trigger_rhs(
 
     match bv {
         BV::Value(t) => {
-            let scopes = sc.scopes(data);
-            sc.close();
-            validate_target_ok_this(t, data, sc, scopes);
+            validate_comparison(t, data, sc);
         }
         BV::Block(b) => {
             sc.finalize_builder();
@@ -1412,6 +1431,31 @@ pub fn validate_target_ok_this(
     sc: &mut ScopeContext,
     outscopes: Scopes,
 ) -> Scopes {
+    validate_target_binding(token, data, sc, outscopes).scopes
+}
+
+pub(crate) struct TargetBinding {
+    pub scopes: Scopes,
+    #[cfg(feature = "ck3")]
+    pub variable: Option<crate::ck3::variable_types::Variable>,
+}
+
+impl From<Scopes> for TargetBinding {
+    fn from(scopes: Scopes) -> Self {
+        Self {
+            scopes,
+            #[cfg(feature = "ck3")]
+            variable: None,
+        }
+    }
+}
+
+pub(crate) fn validate_target_binding(
+    token: &Token,
+    data: &Everything,
+    sc: &mut ScopeContext,
+    outscopes: Scopes,
+) -> TargetBinding {
     validate_target_inner(token, data, sc, outscopes, None, PartFlags::empty())
 }
 
@@ -1422,7 +1466,7 @@ fn validate_target_inner(
     outscopes: Scopes,
     #[allow(unused_variables)] alternative_item: Option<Item>,
     last_flags: PartFlags,
-) -> Scopes {
+) -> TargetBinding {
     if token.is_number() {
         #[allow(unused_mut)] // only needs mut for hoi4
         let mut number_scope = Scopes::Value;
@@ -1434,7 +1478,7 @@ fn validate_target_inner(
             let msg = format!("expected {outscopes}");
             warn(ErrorKey::Scopes).msg(msg).loc(token).push();
         }
-        return number_scope;
+        return number_scope.into();
     }
     #[cfg(feature = "hoi4")]
     if Game::is_hoi4() {
@@ -1445,10 +1489,10 @@ fn validate_target_inner(
             || token.as_str().contains('?')
         {
             validate_variable(token, data, sc, Severity::Error);
-            return Scopes::all_but_none();
+            return Scopes::all_but_none().into();
         }
         if data.variables.variable_exists(token.as_str()) {
-            return Scopes::all_but_none();
+            return Scopes::all_but_none().into();
         }
     }
     let part_vec = partition(token);
@@ -1478,7 +1522,7 @@ fn validate_target_inner(
                     }
                     if !validate_prefix(part_flags, part, &prefix, &arg, data, sc) {
                         sc.close();
-                        return Scopes::all();
+                        return Scopes::all().into();
                     }
                     if is_event_id {
                         break; // force last part
@@ -1524,7 +1568,7 @@ fn validate_target_inner(
                         let msg = format!("`{part}` should be the last part");
                         warn(ErrorKey::Validation).msg(msg).loc(part).push();
                         sc.close();
-                        return Scopes::all();
+                        return Scopes::all().into();
                     }
                     validate_inscopes(part_flags, part, inscopes, sc, data);
                     sc.replace(Scopes::Value, part.clone());
@@ -1571,12 +1615,22 @@ fn validate_target_inner(
                     let msg = format!("unknown token `{part}`");
                     err(ErrorKey::UnknownField).msg(msg).opt_info(opt_info).loc(part).push();
                     sc.close();
-                    return Scopes::all();
+                    return Scopes::all().into();
                 }
             }
         }
     }
     let (final_scopes, because) = sc.scopes_reason(data);
+    #[cfg(feature = "ck3")]
+    let variable = if Game::is_ck3() && final_scopes == Scopes::all() {
+        sc.persistent_variable()
+    } else {
+        None
+    };
+    #[cfg(feature = "ck3")]
+    if let Some(variable) = variable {
+        data.variables.types.read(variable, token, outscopes);
+    }
     if !outscopes.intersects(final_scopes | Scopes::None) {
         let part = &part_vec[part_vec.len() - 1];
         let msg = format!("`{part}` produces {final_scopes} but expected {outscopes}");
@@ -1586,7 +1640,11 @@ fn validate_target_inner(
         warn(ErrorKey::Scopes).msg(msg).loc(part).opt_loc_msg(opt_loc, msg2).push();
     }
     sc.close();
-    final_scopes
+    TargetBinding {
+        scopes: final_scopes,
+        #[cfg(feature = "ck3")]
+        variable,
+    }
 }
 
 /// Just like [`validate_target_ok_this`], but warns if the target is a literal `this` because that
@@ -1611,7 +1669,7 @@ pub(crate) fn validate_target_after_item(
         let msg = "target `this` makes no sense here";
         warn(ErrorKey::UseOfThis).msg(msg).loc(token).push();
     }
-    validate_target_inner(token, data, sc, outscopes, alternative_item, PartFlags::empty())
+    validate_target_inner(token, data, sc, outscopes, alternative_item, PartFlags::empty()).scopes
 }
 
 /// A part in a token chain

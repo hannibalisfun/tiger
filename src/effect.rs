@@ -139,9 +139,15 @@ pub fn validate_effect_internal(
     #[cfg(feature = "ck3")]
     let before = sc.optional.saved_presence();
     #[cfg(feature = "ck3")]
+    let was_unreachable = sc.unreachable_effect;
+    #[cfg(feature = "ck3")]
     if matches!(caller.as_str(), "if" | "else_if" | "else" | "while") || list_type != ListType::None
     {
         data.variables.optional.guard(sc, block, "limit");
+        // Keep validating the script, but a dead branch cannot establish a variable type.
+        sc.unreachable_effect |= block.get_field_block("limit").is_some_and(|limit| {
+            limit.iter_assignments().any(|(k, v)| k.lowercase_is("always") && v.lowercase_is("no"))
+        });
     }
     #[cfg(feature = "ck3")]
     if list_type != ListType::None {
@@ -155,8 +161,11 @@ pub fn validate_effect_internal(
             validate_effect_field(caller, key, cmp, bv, data, sc, tooltipped, special_tokens);
     });
     #[cfg(feature = "ck3")]
-    if caller != "hidden_effect" {
-        sc.optional.leave_branch(&before);
+    {
+        sc.unreachable_effect = was_unreachable;
+        if caller != "hidden_effect" {
+            sc.optional.leave_branch(&before);
+        }
     }
     has_tooltip
 }
