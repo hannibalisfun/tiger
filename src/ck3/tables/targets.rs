@@ -68,6 +68,8 @@ const SCOPE_TO_SCOPE: &[(Scopes, &str, Scopes)] = &[
     (Scopes::Character, "capital_province", Scopes::Province),
     (Scopes::LandedTitle, "capital_vassal", Scopes::LandedTitle),
     (Scopes::War, "casus_belli", Scopes::CasusBelli),
+    (Scopes::Character, "ceremonial_liege", Scopes::Character),
+    (Scopes::Character, "ceremonial_liege_title", Scopes::LandedTitle),
     (Scopes::LandedTitle, "challenger_sponsor", Scopes::LandedTitle),
     (Scopes::War.union(Scopes::CasusBelli), "claimant", Scopes::Character),
     (Scopes::Character, "clerical_elector_title", Scopes::LandedTitle),

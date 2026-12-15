@@ -228,6 +228,7 @@ const ITERATOR: &[(Scopes, &str, Scopes)] = &[
     (Scopes::Character, "former_concubine", Scopes::Character),
     (Scopes::Character, "former_concubinist", Scopes::Character),
     (Scopes::Character, "former_spouse", Scopes::Character),
+    (Scopes::LandedTitle, "full_assembly_member", Scopes::Character),
     (Scopes::TravelPlan, "future_path_location", Scopes::Province),
     (Scopes::Character, "general_councillor", Scopes::Character),
     (Scopes::None, "geographical_region", Scopes::GeographicalRegion),

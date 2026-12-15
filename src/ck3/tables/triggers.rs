@@ -1755,6 +1755,7 @@ const TRIGGER: &[(Scopes, &str, Trigger)] = &[
     ),
     (Scopes::LandedTitle, "is_capital_barony", Boolean),
     (Scopes::Character, "is_causing_raid_hostility_towards", Scope(Scopes::Character)),
+    (Scopes::Character, "is_ceremonial_liege", Boolean),
     (
         Scopes::Character,
         "is_character_interaction_potentially_accepted",
@@ -1886,6 +1887,7 @@ const TRIGGER: &[(Scopes, &str, Trigger)] = &[
     (Scopes::Character, "is_from_ruler_designer", Boolean),
     (Scopes::None, "is_game_view_open", UncheckedTodo),
     (Scopes::None, "is_gamestate_tutorial_active", Boolean),
+    (Scopes::Character, "is_governor", Boolean),
     (Scopes::Character, "is_grandchild_of", Scope(Scopes::Character)),
     (Scopes::Character, "is_grandparent_of", Scope(Scopes::Character)),
     (Scopes::Character, "is_great_grandchild_of", Scope(Scopes::Character)),

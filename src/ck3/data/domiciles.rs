@@ -89,6 +89,7 @@ fn validate_building_slot(_key: &Token, block: &Block, data: &Everything) {
     vd.field_choice("slot_type", &["main", "external"]);
     vd.field_block("position"); // TODO
     vd.field_block("size"); // TODO
+    vd.field_integer("depth");
     vd.multi_field_validated_block("empty_slot_asset", validate_slot_asset);
     vd.multi_field_validated_block("construction_slot_asset", validate_slot_asset);
 }
@@ -106,6 +107,11 @@ fn validate_domicile_asset(block: &Block, data: &Everything) {
     vd.field_trigger_builder("trigger", Tooltipped::No, sc_domicile_owner);
     vd.field_item("background", Item::File);
     vd.field_item("foreground", Item::File);
+    vd.multi_field_validated_block("layer", |block, data| {
+        let mut layer = Validator::new(block, data);
+        layer.field_item("texture", Item::File);
+        layer.field_integer("depth");
+    });
     vd.field_item("ambience", Item::Sound);
 }
 
