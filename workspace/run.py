@@ -7,6 +7,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -45,6 +46,28 @@ def descriptor(root, work, label):
     temporary = work / f"{label}.mod"
     temporary.write_text(f'name="{label}"\npath={quoted(root.as_posix())}\n', encoding="utf-8")
     return temporary
+
+
+def missing_pod_parent(mod, parents):
+    """Recognize a launcher dependency or a PoD event in a bare overlay."""
+    if parents:
+        return None
+
+    def script_text(path):
+        return path.read_text(encoding="utf-8-sig", errors="replace")
+
+    for source in (mod / "dlc_metadata").glob("*.txt"):
+        if re.search(r"(?m)^\s*dlc_POD\s*=\s*\{", script_text(source)):
+            return None
+    descriptor = mod / "descriptor.mod"
+    if descriptor.is_file():
+        text = re.sub(r"(?m)#.*$", "", script_text(descriptor))
+        if re.search(r'(?i)\bdependencies\s*=\s*\{[^}]*"[^"]*Princes of Darkness[^"]*"', text):
+            return "descriptor.mod declares a Princes of Darkness dependency"
+    for event in (mod / "events").rglob("*.txt"):
+        if re.search(r'(?m)^[ \t]*content_source\s*=\s*"?dlc_POD\b', script_text(event)):
+            return f"{event.relative_to(mod)} uses dlc_POD"
+    return None
 
 
 def configuration(work, parents, show_parents, show_vanilla, optional_variables):
@@ -299,7 +322,7 @@ def baseline_counts(args, binary, game, baseline, parents, settings, metadata):
         raise ValueError("Choose a baseline cache outside the input trees")
     cache.mkdir(parents=True, exist_ok=True)
     # Candidate state belongs in the run report; only baseline inputs key this cache.
-    key_fields = {k: v for k, v in metadata.items() if k not in {"mod", "input_revisions"}}
+    key_fields = {k: v for k, v in metadata.items() if k not in {"mod", "input_revisions", "warnings"}}
     key_fields["cache_format"] = CACHE_FORMAT
     key = baseline_key(key_fields, roots)
     destination = cache / f"{key}.json"
@@ -351,6 +374,11 @@ def validate(args):
     metadata = dict(build=build, binary_sha256=sha, game=str(game), game_version=version,
                     mod=str(mod), parents=[str(p) for p in parents], baseline=str(baseline) if baseline else None,
                     language="english", pod=True, cache_check=args.cache_check, **settings)
+    if evidence := missing_pod_parent(mod, parents):
+        warning = (f"{evidence}, but no --parent was supplied. If this is a PoD overlay, "
+                   "add --parent '../POD Reference' to load base definitions.")
+        print(f"Warning: {warning}", file=sys.stderr, flush=True)
+        metadata["warnings"] = [warning]
     inputs = [("Clausewitz", game / "clausewitz"), ("Jomini", game / "jomini"), ("CK3", game / "game")]
     inputs.extend((f"parent-{i}", parent) for i, parent in enumerate(parents))
     inputs.append(("MOD", mod))

@@ -41,6 +41,8 @@ On other machines with Rust installed, build with `cargo build --locked --releas
 
 For **base PoD**, pass the working PoD tree as `--mod`. For a **submod or drop-in**, pass its directory as `--mod` and specify each `--parent` in ascending load order. Use the actual sibling combination you intend to support. The runner loads each tree's `descriptor.mod` with its replacement paths. For a bare drop-in directory it creates a temporary descriptor. English localization and Tiger's PoD checks run in each configuration.
 
+When no parent is supplied, the runner warns on a Princes of Darkness descriptor dependency or an event using `content_source = dlc_POD` unless the mod defines `dlc_POD` itself. This advisory appears on stderr and in JSON `metadata.warnings`. It leaves the requested load order and exit status rules unchanged. Overlays without either signal still need an explicit parent.
+
 ```powershell
 py -3 workspace/run.py --game $game --mod '../Camp-Pressure-PoD' --parent '../POD Reference' --parent '../Splat-Contracts-PoD' --parent '../Patron-Offices-PoD' --parent '../PoD-Silver-Pack-Landless' --json
 ```

@@ -14,6 +14,26 @@ import run
 
 
 class RunnerTests(unittest.TestCase):
+    def test_missing_pod_parent(self):
+        with tempfile.TemporaryDirectory() as folder:
+            mod = Path(folder)
+            descriptor = mod / "descriptor.mod"
+            descriptor.write_text('name="Princes of Darkness"\n# dependencies={"Princes of Darkness"}')
+            self.assertIsNone(run.missing_pod_parent(mod, []))
+            descriptor.write_text('dependencies={\n "Development Princes of Darkness"\n}')
+            self.assertIn("descriptor.mod", run.missing_pod_parent(mod, []))
+            self.assertIsNone(run.missing_pod_parent(mod, [mod / "parent"]))
+            descriptor.unlink()
+            event = mod / "events/nested/test.txt"
+            event.parent.mkdir(parents=True)
+            event.write_text("# content_source = dlc_POD\n", encoding="utf-8-sig")
+            self.assertIsNone(run.missing_pod_parent(mod, []))
+            event.write_text("  content_source = dlc_POD\n", encoding="utf-8-sig")
+            self.assertIn("dlc_POD", run.missing_pod_parent(mod, []))
+            (mod / "dlc_metadata").mkdir()
+            (mod / "dlc_metadata/pod.txt").write_text("dlc_POD = { }", encoding="utf-8-sig")
+            self.assertIsNone(run.missing_pod_parent(mod, []))
+
     def test_copied_caller(self):
         origin = dict(path="events/test.txt", line="trigger_event = test.1", **{"from": "parent-0"})
         caller = dict(path="common/on_action/test.txt", line="100 = test.1", tag="triggered from here",
