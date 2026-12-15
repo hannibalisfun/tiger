@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_BINARY = ROOT / "target/release" / ("ck3-tiger.exe" if os.name == "nt" else "ck3-tiger")
 SEVERITIES = ("tips", "untidy", "warning", "error", "fatal")
 POD_OPTIONAL_VARIABLES = ("asakku_depth",)
-CACHE_FORMAT = 1
+CACHE_FORMAT = 2
 
 
 def directory(value):
@@ -63,9 +63,16 @@ def configuration(work, parents, show_parents, show_vanilla, optional_variables)
 
 
 def report_identity(report):
-    # A line insertion moves a finding. Its source text, owner and caller chain still identify it.
-    locations = [(p.get("from"), p["path"].replace("\\", "/"), (p.get("line") or "").strip(),
-                  p.get("tag"), p.get("stage")) for p in report["locations"]]
+    locations = []
+    for index, p in enumerate(report["locations"]):
+        owner = p.get("from")
+        line = (p.get("line") or "").strip()
+        # An overlay can inherit an unchanged call site by copying its whole file.
+        # Keep ownership for the finding itself and for related definitions.
+        if (index and line and p.get("tag") in {"from here", "triggered from here", "scopes initialized here"}
+                and (owner == "MOD" or (owner or "").startswith("parent-"))):
+            owner = "mod-chain"
+        locations.append((owner, p["path"].replace("\\", "/"), line, p.get("tag"), p.get("stage")))
     identity = [report["severity"], report["confidence"], report["key"], report["message"],
                 report.get("info"), locations]
     return hashlib.sha256(json.dumps(identity, ensure_ascii=False).encode()).hexdigest()
@@ -176,7 +183,7 @@ def tiger_command(tiger, game, mod, parents, *, stable, show_parents, show_vanil
         yield command
 
 
-def scan(tiger, game, mod, parents, **settings):
+def scan(tiger, game, mod, parents, *, mod_only=False, **settings):
     with tiger_command(tiger, game, mod, parents, **settings) as command:
         with tempfile.TemporaryFile("w+", encoding="utf-8") as output:
             result = subprocess.run(command, stdout=output, stderr=subprocess.PIPE)
@@ -184,7 +191,9 @@ def scan(tiger, game, mod, parents, **settings):
                 raise ValueError(f"Tiger failed ({result.returncode}):\n"
                                  + result.stderr.decode("utf-8", errors="replace"))
             output.seek(0)
-            yield from json_rows(output)
+            for row in json_rows(output):
+                if not mod_only or not row["locations"] or row["locations"][0].get("from") == "MOD":
+                    yield row
 
 
 def lookup(tiger, game, mod, parents, symbol, **settings):
@@ -333,7 +342,10 @@ def validate(args):
     version = json.loads((game / "launcher/launcher-settings.json").read_text(encoding="utf-8-sig"))["rawVersion"]
     settings = dict(optional_variables=sorted(set(POD_OPTIONAL_VARIABLES).union(args.optional_variable)),
                     stable=bool(baseline or args.deterministic),
-                    show_parents=bool(baseline or args.show_parents), show_vanilla=args.show_vanilla)
+                    show_parents=bool(baseline or args.show_parents) and not args.mod_only,
+                    show_vanilla=args.show_vanilla)
+    if args.mod_only:
+        settings["mod_only"] = True
     with binary.open("rb") as exe:
         sha = hashlib.file_digest(exe, "sha256").hexdigest()
     metadata = dict(build=build, binary_sha256=sha, game=str(game), game_version=version,
@@ -396,10 +408,14 @@ def main():
     parser.add_argument("--refresh-baseline", action="store_true", help="Recalculate and replace the matching cache entry")
     parser.add_argument("--deterministic", action="store_true", help="Repeatable single-thread run (automatic with --baseline)")
     parser.add_argument("--show-parents", action="store_true")
+    parser.add_argument("--mod-only", action="store_true",
+                        help="Keep findings whose primary location is in --mod, including with --baseline")
     parser.add_argument("--show-vanilla", action="store_true")
     parser.add_argument("--fail-on", choices=SEVERITIES, default="warning")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
+    if args.mod_only and (args.show_parents or args.show_vanilla or args.lookup is not None):
+        parser.error("--mod-only cannot be combined with --show-parents, --show-vanilla or --lookup")
     if (args.cache_dir and not args.baseline) or (args.refresh_baseline and not args.cache_dir):
         parser.error("--cache-dir needs --baseline; --refresh-baseline needs --cache-dir")
     if args.impact_layer is not None and args.impact is None:

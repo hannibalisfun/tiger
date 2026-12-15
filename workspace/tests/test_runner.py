@@ -14,6 +14,23 @@ import run
 
 
 class RunnerTests(unittest.TestCase):
+    def test_copied_caller(self):
+        origin = dict(path="events/test.txt", line="trigger_event = test.1", **{"from": "parent-0"})
+        caller = dict(path="common/on_action/test.txt", line="100 = test.1", tag="triggered from here",
+                      **{"from": "parent-0"})
+
+        def identity(first, second):
+            return run.report_identity(dict(severity="warning", confidence="strong", key="strict-scopes",
+                                            message="scope missing", locations=[first, second]))
+
+        original = identity(origin, caller)
+        copied = {**caller, "from": "MOD"}
+        self.assertEqual(original, identity(origin, copied))
+        for change in ({"line": "50 = test.1"}, {"path": "other.txt"}, {"from": "CK3"}):
+            self.assertNotEqual(original, identity(origin, {**copied, **change}))
+        self.assertNotEqual(original, identity({**origin, "from": "MOD"}, copied))
+        self.assertNotEqual(identity(origin, dict(caller, tag="here")), identity(origin, dict(copied, tag="here")))
+
     def test_json_boundaries(self):
         row = {"severity": "error", "confidence": "strong", "key": "if-else",
                "message": "x" * 80000, "locations": []}
@@ -41,8 +58,8 @@ class RunnerTests(unittest.TestCase):
                        "--parent", str(parent), "--mod", str(mod), "--baseline", str(baseline),
                        "--cache-dir", str(cache), "--json"]
 
-            def scan():
-                result = subprocess.run(command, capture_output=True, encoding="utf-8")
+            def scan(*extra):
+                result = subprocess.run([*command, *extra], capture_output=True, encoding="utf-8")
                 self.assertIn(result.returncode, (0, 1), result.stderr)
                 return result.returncode, json.loads(result.stdout)
 
@@ -62,6 +79,22 @@ class RunnerTests(unittest.TestCase):
             self.assertEqual((code, updated["metadata"]["cache"], updated["reports"]), (0, "miss", []))
             (parent / "descriptor.mod").write_text('name="Parent"')
             self.assertEqual(scan()[1]["metadata"]["cache"], "miss")
+            # Removing a trigger in the candidate breaks a caller in the unchanged parent.
+            parent_caller = parent / "common/on_action/parent.txt"
+            parent_caller.parent.mkdir(parents=True)
+            parent_caller.write_text("on_death = { trigger = { tiger_available = yes } }",
+                                     encoding="utf-8-sig")
+            definition = baseline / "common/scripted_triggers/test.txt"
+            definition.parent.mkdir(parents=True)
+            definition.write_text("tiger_available = { always = yes }", encoding="utf-8-sig")
+            code, full = scan()
+            self.assertEqual(code, 1)
+            self.assertTrue(any(r["locations"][0]["from"] == "parent-0" and "tiger_available" in r["message"]
+                                for r in full["reports"]), full["reports"])
+            code, focused = scan("--mod-only")
+            self.assertFalse(focused["metadata"]["show_parents"])
+            self.assertEqual((code, focused["reports"]), (0, []))
+            self.assertEqual(scan("--show-parents")[1]["reports"], full["reports"])
             (game / "game/events/witch_events.txt").unlink()
             self.assertEqual(subprocess.run(command, capture_output=True).returncode, 2)
 
